@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "WPlace AutoBOT for Mini-Place",
+  "version": "2.1.0",
+  "description": "Full WPlace AutoBOT (Auto-Image, Overlay, Image Processor, Art Extractor, Auto-Repair, Auto-Farm) for Mini-Place",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "64": "icons/icon64.png",
+    "128": "icons/icon128.png",
+    "256": "icons/icon256.png"
+  },
+  "permissions": [
+    "scripting",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://your-mini-place.pages.dev/*",
+    "https://*.pages.dev/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "WPlace AutoBOT",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "64": "icons/icon64.png",
+      "128": "icons/icon128.png",
+      "256": "icons/icon256.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://your-mini-place.pages.dev/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "content-script.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "scripts/*.js",
+        "Script-manager.js",
+        "auto-image-styles.css",
+        "edit-panel.css",
+        "themes/*.css",
+        "lang/*.json",
+        "icons/*.png"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=Mini Place backend
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/mini-place
+ExecStart=/usr/local/bin/node /opt/mini-place/server.js
+Restart=always
+RestartSec=3
+User=root
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

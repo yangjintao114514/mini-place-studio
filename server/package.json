@@ -1,0 +1,1 @@
+{"dependencies":{"ws":"^8.18.0"},"description":"Mini r/place backend - minimal traffic","main":"server.js","name":"mini-place","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}

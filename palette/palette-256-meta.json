@@ -1,0 +1,4098 @@
+[
+  {
+    "index": 0,
+    "wplaceId": 1,
+    "hex": "#FFFFFF",
+    "rgb": [
+      255,
+      255,
+      255
+    ],
+    "zh": "纯白",
+    "en": "Pure White",
+    "category": "gray",
+    "hue": 0.0,
+    "lightness": 100.0,
+    "saturation": 0.0
+  },
+  {
+    "index": 1,
+    "wplaceId": 2,
+    "hex": "#F5F5F5",
+    "rgb": [
+      245,
+      245,
+      245
+    ],
+    "zh": "雪白",
+    "en": "Snow White",
+    "category": "gray",
+    "hue": 0.0,
+    "lightness": 96.1,
+    "saturation": 0.0
+  },
+  {
+    "index": 2,
+    "wplaceId": 3,
+    "hex": "#E0E0E0",
+    "rgb": [
+      224,
+      224,
+      224
+    ],
+    "zh": "亮灰",
+    "en": "Light Gray",
+    "category": "gray",
+    "hue": 0.0,
+    "lightness": 87.8,
+    "saturation": 0.0
+  },
+  {
+    "index": 3,
+    "wplaceId": 4,
+    "hex": "#BDBDBD",
+    "rgb": [
+      189,
+      189,
+      189
+    ],
+    "zh": "银灰",
+    "en": "Silver Gray",
+    "category": "gray",
+    "hue": 0.0,
+    "lightness": 74.1,
+    "saturation": 0.0
+  },
+  {
+    "index": 4,
+    "wplaceId": 5,
+    "hex": "#9E9E9E",
+    "rgb": [
+      158,
+      158,
+      158
+    ],
+    "zh": "中灰",
+    "en": "Medium Gray",
+    "category": "gray",
+    "hue": 0.0,
+    "lightness": 62.0,
+    "saturation": 0.0
+  },
+  {
+    "index": 5,
+    "wplaceId": 6,
+    "hex": "#757575",
+    "rgb": [
+      117,
+      117,
+      117
+    ],
+    "zh": "深灰",
+    "en": "Dim Gray",
+    "category": "gray",
+    "hue": 0.0,
+    "lightness": 45.9,
+    "saturation": 0.0
+  },
+  {
+    "index": 6,
+    "wplaceId": 7,
+    "hex": "#424242",
+    "rgb": [
+      66,
+      66,
+      66
+    ],
+    "zh": "炭灰",
+    "en": "Charcoal",
+    "category": "gray",
+    "hue": 0.0,
+    "lightness": 25.9,
+    "saturation": 0.0
+  },
+  {
+    "index": 7,
+    "wplaceId": 8,
+    "hex": "#000000",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "zh": "纯黑",
+    "en": "Pure Black",
+    "category": "gray",
+    "hue": 0.0,
+    "lightness": 0.0,
+    "saturation": 0.0
+  },
+  {
+    "index": 8,
+    "wplaceId": 9,
+    "hex": "#FFCDD2",
+    "rgb": [
+      255,
+      205,
+      210
+    ],
+    "zh": "樱粉",
+    "en": "Blossom Pink",
+    "category": "red",
+    "hue": 354.0,
+    "lightness": 90.2,
+    "saturation": 100.0
+  },
+  {
+    "index": 9,
+    "wplaceId": 10,
+    "hex": "#FF99AA",
+    "rgb": [
+      255,
+      153,
+      170
+    ],
+    "zh": "甜粉",
+    "en": "Candy Pink",
+    "category": "red",
+    "hue": 350.0,
+    "lightness": 80.0,
+    "saturation": 100.0
+  },
+  {
+    "index": 10,
+    "wplaceId": 11,
+    "hex": "#FF6B9D",
+    "rgb": [
+      255,
+      107,
+      157
+    ],
+    "zh": "玫瑰粉",
+    "en": "Rose Pink",
+    "category": "red",
+    "hue": 339.7,
+    "lightness": 71.0,
+    "saturation": 100.0
+  },
+  {
+    "index": 11,
+    "wplaceId": 12,
+    "hex": "#E91E63",
+    "rgb": [
+      233,
+      30,
+      99
+    ],
+    "zh": "玫红",
+    "en": "Cerise",
+    "category": "red",
+    "hue": 339.6,
+    "lightness": 51.6,
+    "saturation": 82.2
+  },
+  {
+    "index": 12,
+    "wplaceId": 13,
+    "hex": "#E50000",
+    "rgb": [
+      229,
+      0,
+      0
+    ],
+    "zh": "鲜红",
+    "en": "Crimson Red",
+    "category": "red",
+    "hue": 0.0,
+    "lightness": 44.9,
+    "saturation": 100.0
+  },
+  {
+    "index": 13,
+    "wplaceId": 14,
+    "hex": "#B71C1C",
+    "rgb": [
+      183,
+      28,
+      28
+    ],
+    "zh": "暗红",
+    "en": "Deep Red",
+    "category": "red",
+    "hue": 0.0,
+    "lightness": 41.4,
+    "saturation": 73.5
+  },
+  {
+    "index": 14,
+    "wplaceId": 15,
+    "hex": "#7F0000",
+    "rgb": [
+      127,
+      0,
+      0
+    ],
+    "zh": "酒红",
+    "en": "Maroon",
+    "category": "red",
+    "hue": 0.0,
+    "lightness": 24.9,
+    "saturation": 100.0
+  },
+  {
+    "index": 15,
+    "wplaceId": 16,
+    "hex": "#FF4500",
+    "rgb": [
+      255,
+      69,
+      0
+    ],
+    "zh": "朱红橙",
+    "en": "Orange Red",
+    "category": "orange",
+    "hue": 16.2,
+    "lightness": 50.0,
+    "saturation": 100.0
+  },
+  {
+    "index": 16,
+    "wplaceId": 17,
+    "hex": "#FF8A65",
+    "rgb": [
+      255,
+      138,
+      101
+    ],
+    "zh": "珊瑚橙",
+    "en": "Coral Orange",
+    "category": "orange",
+    "hue": 14.4,
+    "lightness": 69.8,
+    "saturation": 100.0
+  },
+  {
+    "index": 17,
+    "wplaceId": 18,
+    "hex": "#FFA800",
+    "rgb": [
+      255,
+      168,
+      0
+    ],
+    "zh": "亮橙",
+    "en": "Vivid Orange",
+    "category": "orange",
+    "hue": 39.5,
+    "lightness": 50.0,
+    "saturation": 100.0
+  },
+  {
+    "index": 18,
+    "wplaceId": 19,
+    "hex": "#FFD635",
+    "rgb": [
+      255,
+      214,
+      53
+    ],
+    "zh": "明黄",
+    "en": "Bright Yellow",
+    "category": "yellow",
+    "hue": 47.8,
+    "lightness": 60.4,
+    "saturation": 100.0
+  },
+  {
+    "index": 19,
+    "wplaceId": 20,
+    "hex": "#FFF59D",
+    "rgb": [
+      255,
+      245,
+      157
+    ],
+    "zh": "柠檬奶油",
+    "en": "Lemon Cream",
+    "category": "yellow",
+    "hue": 53.9,
+    "lightness": 80.8,
+    "saturation": 100.0
+  },
+  {
+    "index": 20,
+    "wplaceId": 21,
+    "hex": "#E5D900",
+    "rgb": [
+      229,
+      217,
+      0
+    ],
+    "zh": "金丝雀黄",
+    "en": "Canary Yellow",
+    "category": "yellow",
+    "hue": 56.9,
+    "lightness": 44.9,
+    "saturation": 100.0
+  },
+  {
+    "index": 21,
+    "wplaceId": 22,
+    "hex": "#C0CA33",
+    "rgb": [
+      192,
+      202,
+      51
+    ],
+    "zh": "青柠黄",
+    "en": "Pear Lime",
+    "category": "green",
+    "hue": 64.0,
+    "lightness": 49.6,
+    "saturation": 59.7
+  },
+  {
+    "index": 22,
+    "wplaceId": 23,
+    "hex": "#94E044",
+    "rgb": [
+      148,
+      224,
+      68
+    ],
+    "zh": "嫩绿",
+    "en": "Spring Lime",
+    "category": "green",
+    "hue": 89.2,
+    "lightness": 57.3,
+    "saturation": 71.6
+  },
+  {
+    "index": 23,
+    "wplaceId": 24,
+    "hex": "#02BE01",
+    "rgb": [
+      2,
+      190,
+      1
+    ],
+    "zh": "翠绿",
+    "en": "Emerald Green",
+    "category": "green",
+    "hue": 119.7,
+    "lightness": 37.5,
+    "saturation": 99.0
+  },
+  {
+    "index": 24,
+    "wplaceId": 25,
+    "hex": "#00A368",
+    "rgb": [
+      0,
+      163,
+      104
+    ],
+    "zh": "松石绿",
+    "en": "Jade Green",
+    "category": "green",
+    "hue": 158.3,
+    "lightness": 32.0,
+    "saturation": 100.0
+  },
+  {
+    "index": 25,
+    "wplaceId": 26,
+    "hex": "#26A69A",
+    "rgb": [
+      38,
+      166,
+      154
+    ],
+    "zh": "青碧",
+    "en": "Teal",
+    "category": "teal",
+    "hue": 174.4,
+    "lightness": 40.0,
+    "saturation": 62.7
+  },
+  {
+    "index": 26,
+    "wplaceId": 27,
+    "hex": "#00D3DD",
+    "rgb": [
+      0,
+      211,
+      221
+    ],
+    "zh": "亮青",
+    "en": "Bright Cyan",
+    "category": "teal",
+    "hue": 182.7,
+    "lightness": 43.3,
+    "saturation": 100.0
+  },
+  {
+    "index": 27,
+    "wplaceId": 28,
+    "hex": "#51E9F4",
+    "rgb": [
+      81,
+      233,
+      244
+    ],
+    "zh": "天青",
+    "en": "Aqua Sky",
+    "category": "teal",
+    "hue": 184.0,
+    "lightness": 63.7,
+    "saturation": 88.1
+  },
+  {
+    "index": 28,
+    "wplaceId": 29,
+    "hex": "#B2EBF2",
+    "rgb": [
+      178,
+      235,
+      242
+    ],
+    "zh": "冰青",
+    "en": "Ice Cyan",
+    "category": "teal",
+    "hue": 186.6,
+    "lightness": 82.4,
+    "saturation": 71.1
+  },
+  {
+    "index": 29,
+    "wplaceId": 30,
+    "hex": "#3690EA",
+    "rgb": [
+      54,
+      144,
+      234
+    ],
+    "zh": "天蓝",
+    "en": "Dodger Blue",
+    "category": "blue",
+    "hue": 210.0,
+    "lightness": 56.5,
+    "saturation": 81.1
+  },
+  {
+    "index": 30,
+    "wplaceId": 31,
+    "hex": "#0083C7",
+    "rgb": [
+      0,
+      131,
+      199
+    ],
+    "zh": "海蓝",
+    "en": "Ocean Blue",
+    "category": "blue",
+    "hue": 200.5,
+    "lightness": 39.0,
+    "saturation": 100.0
+  },
+  {
+    "index": 31,
+    "wplaceId": 32,
+    "hex": "#2450A4",
+    "rgb": [
+      36,
+      80,
+      164
+    ],
+    "zh": "钴蓝",
+    "en": "Cobalt Blue",
+    "category": "blue",
+    "hue": 219.4,
+    "lightness": 39.2,
+    "saturation": 64.0
+  },
+  {
+    "index": 32,
+    "wplaceId": 33,
+    "hex": "#0000EA",
+    "rgb": [
+      0,
+      0,
+      234
+    ],
+    "zh": "纯蓝",
+    "en": "Ultramarine",
+    "category": "blue",
+    "hue": 240.0,
+    "lightness": 45.9,
+    "saturation": 100.0
+  },
+  {
+    "index": 33,
+    "wplaceId": 34,
+    "hex": "#3F51B5",
+    "rgb": [
+      63,
+      81,
+      181
+    ],
+    "zh": "靛蓝",
+    "en": "Indigo",
+    "category": "blue",
+    "hue": 230.8,
+    "lightness": 47.8,
+    "saturation": 48.4
+  },
+  {
+    "index": 34,
+    "wplaceId": 35,
+    "hex": "#7E57C2",
+    "rgb": [
+      126,
+      87,
+      194
+    ],
+    "zh": "堇紫",
+    "en": "Iris Purple",
+    "category": "purple",
+    "hue": 261.9,
+    "lightness": 55.1,
+    "saturation": 46.7
+  },
+  {
+    "index": 35,
+    "wplaceId": 36,
+    "hex": "#811E9F",
+    "rgb": [
+      129,
+      30,
+      159
+    ],
+    "zh": "深紫",
+    "en": "Royal Purple",
+    "category": "purple",
+    "hue": 286.0,
+    "lightness": 37.1,
+    "saturation": 68.3
+  },
+  {
+    "index": 36,
+    "wplaceId": 37,
+    "hex": "#B44AC0",
+    "rgb": [
+      180,
+      74,
+      192
+    ],
+    "zh": "兰紫",
+    "en": "Orchid",
+    "category": "purple",
+    "hue": 293.9,
+    "lightness": 52.2,
+    "saturation": 48.4
+  },
+  {
+    "index": 37,
+    "wplaceId": 38,
+    "hex": "#CF6EE4",
+    "rgb": [
+      207,
+      110,
+      228
+    ],
+    "zh": "亮紫",
+    "en": "Light Violet",
+    "category": "purple",
+    "hue": 289.3,
+    "lightness": 66.3,
+    "saturation": 68.6
+  },
+  {
+    "index": 38,
+    "wplaceId": 39,
+    "hex": "#F8BBD0",
+    "rgb": [
+      248,
+      187,
+      208
+    ],
+    "zh": "浅粉紫",
+    "en": "Pastel Pink",
+    "category": "red",
+    "hue": 339.3,
+    "lightness": 85.3,
+    "saturation": 81.3
+  },
+  {
+    "index": 39,
+    "wplaceId": 40,
+    "hex": "#FFA7D1",
+    "rgb": [
+      255,
+      167,
+      209
+    ],
+    "zh": "泡泡糖粉",
+    "en": "Bubblegum",
+    "category": "red",
+    "hue": 331.4,
+    "lightness": 82.7,
+    "saturation": 100.0
+  },
+  {
+    "index": 40,
+    "wplaceId": 41,
+    "hex": "#FFECB3",
+    "rgb": [
+      255,
+      236,
+      179
+    ],
+    "zh": "杏仁奶白",
+    "en": "Cream Buff",
+    "category": "skin",
+    "hue": 45.0,
+    "lightness": 85.1,
+    "saturation": 100.0
+  },
+  {
+    "index": 41,
+    "wplaceId": 42,
+    "hex": "#FFE0B2",
+    "rgb": [
+      255,
+      224,
+      178
+    ],
+    "zh": "浅杏肤色",
+    "en": "Fair Peach",
+    "category": "skin",
+    "hue": 35.8,
+    "lightness": 84.9,
+    "saturation": 100.0
+  },
+  {
+    "index": 42,
+    "wplaceId": 43,
+    "hex": "#FFCCBC",
+    "rgb": [
+      255,
+      204,
+      188
+    ],
+    "zh": "蜜桃腮红",
+    "en": "Peach Blush",
+    "category": "skin",
+    "hue": 14.3,
+    "lightness": 86.9,
+    "saturation": 100.0
+  },
+  {
+    "index": 43,
+    "wplaceId": 44,
+    "hex": "#D7CCC8",
+    "rgb": [
+      215,
+      204,
+      200
+    ],
+    "zh": "暖雾灰",
+    "en": "Warm Mist",
+    "category": "earth",
+    "hue": 16.0,
+    "lightness": 81.4,
+    "saturation": 15.8
+  },
+  {
+    "index": 44,
+    "wplaceId": 45,
+    "hex": "#BCAAA4",
+    "rgb": [
+      188,
+      170,
+      164
+    ],
+    "zh": "藕荷灰褐",
+    "en": "Taupe",
+    "category": "earth",
+    "hue": 15.0,
+    "lightness": 69.0,
+    "saturation": 15.2
+  },
+  {
+    "index": 45,
+    "wplaceId": 46,
+    "hex": "#A1887F",
+    "rgb": [
+      161,
+      136,
+      127
+    ],
+    "zh": "浅灰褐",
+    "en": "Warm Umber",
+    "category": "earth",
+    "hue": 15.9,
+    "lightness": 56.5,
+    "saturation": 15.3
+  },
+  {
+    "index": 46,
+    "wplaceId": 47,
+    "hex": "#8D6E63",
+    "rgb": [
+      141,
+      110,
+      99
+    ],
+    "zh": "可可褐",
+    "en": "Cocoa Brown",
+    "category": "earth",
+    "hue": 15.7,
+    "lightness": 47.1,
+    "saturation": 17.5
+  },
+  {
+    "index": 47,
+    "wplaceId": 48,
+    "hex": "#6D482F",
+    "rgb": [
+      109,
+      72,
+      47
+    ],
+    "zh": "深栗棕",
+    "en": "Chestnut",
+    "category": "earth",
+    "hue": 24.2,
+    "lightness": 30.6,
+    "saturation": 39.7
+  },
+  {
+    "index": 48,
+    "wplaceId": 49,
+    "hex": "#FFDAB9",
+    "rgb": [
+      255,
+      218,
+      185
+    ],
+    "zh": "柔桃肤色",
+    "en": "Peach Puff",
+    "category": "skin",
+    "hue": 28.3,
+    "lightness": 86.3,
+    "saturation": 100.0
+  },
+  {
+    "index": 49,
+    "wplaceId": 50,
+    "hex": "#F5CBA7",
+    "rgb": [
+      245,
+      203,
+      167
+    ],
+    "zh": "暖象牙肤",
+    "en": "Warm Ivory",
+    "category": "skin",
+    "hue": 27.7,
+    "lightness": 80.8,
+    "saturation": 79.6
+  },
+  {
+    "index": 50,
+    "wplaceId": 51,
+    "hex": "#E8B48C",
+    "rgb": [
+      232,
+      180,
+      140
+    ],
+    "zh": "自然肤色",
+    "en": "Sand Beige",
+    "category": "skin",
+    "hue": 26.1,
+    "lightness": 72.9,
+    "saturation": 66.7
+  },
+  {
+    "index": 51,
+    "wplaceId": 52,
+    "hex": "#D19A66",
+    "rgb": [
+      209,
+      154,
+      102
+    ],
+    "zh": "小麦肤色",
+    "en": "Honey Tan",
+    "category": "skin",
+    "hue": 29.2,
+    "lightness": 61.0,
+    "saturation": 53.8
+  },
+  {
+    "index": 52,
+    "wplaceId": 53,
+    "hex": "#B07A45",
+    "rgb": [
+      176,
+      122,
+      69
+    ],
+    "zh": "焦糖棕",
+    "en": "Caramel",
+    "category": "skin",
+    "hue": 29.7,
+    "lightness": 48.0,
+    "saturation": 43.7
+  },
+  {
+    "index": 53,
+    "wplaceId": 54,
+    "hex": "#8A5A2B",
+    "rgb": [
+      138,
+      90,
+      43
+    ],
+    "zh": "古铜棕",
+    "en": "Bronze Brown",
+    "category": "earth",
+    "hue": 29.7,
+    "lightness": 35.5,
+    "saturation": 52.5
+  },
+  {
+    "index": 54,
+    "wplaceId": 55,
+    "hex": "#5D4037",
+    "rgb": [
+      93,
+      64,
+      55
+    ],
+    "zh": "深咖棕",
+    "en": "Coffee Brown",
+    "category": "earth",
+    "hue": 14.2,
+    "lightness": 29.0,
+    "saturation": 25.7
+  },
+  {
+    "index": 55,
+    "wplaceId": 56,
+    "hex": "#3E2723",
+    "rgb": [
+      62,
+      39,
+      35
+    ],
+    "zh": "黑巧棕",
+    "en": "Dark Espresso",
+    "category": "earth",
+    "hue": 8.9,
+    "lightness": 19.0,
+    "saturation": 27.8
+  },
+  {
+    "index": 56,
+    "wplaceId": 57,
+    "hex": "#E8F5E9",
+    "rgb": [
+      232,
+      245,
+      233
+    ],
+    "zh": "薄荷雾白",
+    "en": "Mint Mist",
+    "category": "green",
+    "hue": 124.6,
+    "lightness": 93.5,
+    "saturation": 39.4
+  },
+  {
+    "index": 57,
+    "wplaceId": 58,
+    "hex": "#C8E6C9",
+    "rgb": [
+      200,
+      230,
+      201
+    ],
+    "zh": "浅抹茶",
+    "en": "Tea Green",
+    "category": "green",
+    "hue": 122.0,
+    "lightness": 84.3,
+    "saturation": 37.5
+  },
+  {
+    "index": 58,
+    "wplaceId": 59,
+    "hex": "#A5D6A7",
+    "rgb": [
+      165,
+      214,
+      167
+    ],
+    "zh": "粉绿",
+    "en": "Celadon",
+    "category": "green",
+    "hue": 122.4,
+    "lightness": 74.3,
+    "saturation": 37.4
+  },
+  {
+    "index": 59,
+    "wplaceId": 60,
+    "hex": "#81C784",
+    "rgb": [
+      129,
+      199,
+      132
+    ],
+    "zh": "草木绿",
+    "en": "Meadow Green",
+    "category": "green",
+    "hue": 122.6,
+    "lightness": 64.3,
+    "saturation": 38.5
+  },
+  {
+    "index": 60,
+    "wplaceId": 61,
+    "hex": "#FFF9C4",
+    "rgb": [
+      255,
+      249,
+      196
+    ],
+    "zh": "奶白黄",
+    "en": "Butter Milk",
+    "category": "yellow",
+    "hue": 53.9,
+    "lightness": 88.4,
+    "saturation": 100.0
+  },
+  {
+    "index": 61,
+    "wplaceId": 62,
+    "hex": "#F0F4C3",
+    "rgb": [
+      240,
+      244,
+      195
+    ],
+    "zh": "浅芽黄",
+    "en": "Pale Chartreuse",
+    "category": "yellow",
+    "hue": 64.9,
+    "lightness": 86.1,
+    "saturation": 69.0
+  },
+  {
+    "index": 62,
+    "wplaceId": 63,
+    "hex": "#D1C4E9",
+    "rgb": [
+      209,
+      196,
+      233
+    ],
+    "zh": "薰衣草雾",
+    "en": "Lavender Mist",
+    "category": "purple",
+    "hue": 261.1,
+    "lightness": 84.1,
+    "saturation": 45.7
+  },
+  {
+    "index": 63,
+    "wplaceId": 64,
+    "hex": "#BBDEFB",
+    "rgb": [
+      187,
+      222,
+      251
+    ],
+    "zh": "婴儿蓝",
+    "en": "Baby Blue",
+    "category": "blue",
+    "hue": 207.2,
+    "lightness": 85.9,
+    "saturation": 88.9
+  },
+  {
+    "index": 64,
+    "wplaceId": 65,
+    "hex": "#FAFAFA",
+    "rgb": [
+      250,
+      250,
+      250
+    ],
+    "zh": "极亮白",
+    "en": "Alabaster",
+    "category": "gray",
+    "hue": 0.0,
+    "lightness": 98.0,
+    "saturation": 0.0
+  },
+  {
+    "index": 65,
+    "wplaceId": 66,
+    "hex": "#ECEFF1",
+    "rgb": [
+      236,
+      239,
+      241
+    ],
+    "zh": "冷云灰",
+    "en": "Cool Cloud",
+    "category": "gray",
+    "hue": 204.0,
+    "lightness": 93.5,
+    "saturation": 15.2
+  },
+  {
+    "index": 66,
+    "wplaceId": 67,
+    "hex": "#CFD8DC",
+    "rgb": [
+      207,
+      216,
+      220
+    ],
+    "zh": "冷银灰",
+    "en": "Mist Slate",
+    "category": "gray",
+    "hue": 198.5,
+    "lightness": 83.7,
+    "saturation": 15.7
+  },
+  {
+    "index": 67,
+    "wplaceId": 68,
+    "hex": "#B0BEC5",
+    "rgb": [
+      176,
+      190,
+      197
+    ],
+    "zh": "鸽子灰",
+    "en": "Pigeon Gray",
+    "category": "gray",
+    "hue": 200.0,
+    "lightness": 73.1,
+    "saturation": 15.3
+  },
+  {
+    "index": 68,
+    "wplaceId": 69,
+    "hex": "#90A4AE",
+    "rgb": [
+      144,
+      164,
+      174
+    ],
+    "zh": "蓝钢灰",
+    "en": "Cadet Gray",
+    "category": "gray",
+    "hue": 200.0,
+    "lightness": 62.4,
+    "saturation": 15.6
+  },
+  {
+    "index": 69,
+    "wplaceId": 70,
+    "hex": "#78909C",
+    "rgb": [
+      120,
+      144,
+      156
+    ],
+    "zh": "石板灰",
+    "en": "Slate Gray",
+    "category": "gray",
+    "hue": 200.0,
+    "lightness": 54.1,
+    "saturation": 15.4
+  },
+  {
+    "index": 70,
+    "wplaceId": 71,
+    "hex": "#607D8B",
+    "rgb": [
+      96,
+      125,
+      139
+    ],
+    "zh": "青钢灰",
+    "en": "Blue Gray",
+    "category": "gray",
+    "hue": 199.5,
+    "lightness": 46.1,
+    "saturation": 18.3
+  },
+  {
+    "index": 71,
+    "wplaceId": 72,
+    "hex": "#455A64",
+    "rgb": [
+      69,
+      90,
+      100
+    ],
+    "zh": "深石板",
+    "en": "Dark Slate",
+    "category": "gray",
+    "hue": 199.4,
+    "lightness": 33.1,
+    "saturation": 18.3
+  },
+  {
+    "index": 72,
+    "wplaceId": 73,
+    "hex": "#37474F",
+    "rgb": [
+      55,
+      71,
+      79
+    ],
+    "zh": "铅铁灰",
+    "en": "Gunmetal",
+    "category": "gray",
+    "hue": 200.0,
+    "lightness": 26.3,
+    "saturation": 17.9
+  },
+  {
+    "index": 73,
+    "wplaceId": 74,
+    "hex": "#263238",
+    "rgb": [
+      38,
+      50,
+      56
+    ],
+    "zh": "暗影灰",
+    "en": "Outer Space",
+    "category": "gray",
+    "hue": 200.0,
+    "lightness": 18.4,
+    "saturation": 19.1
+  },
+  {
+    "index": 74,
+    "wplaceId": 75,
+    "hex": "#1A202C",
+    "rgb": [
+      26,
+      32,
+      44
+    ],
+    "zh": "墨蓝黑",
+    "en": "Ink Navy",
+    "category": "gray",
+    "hue": 220.0,
+    "lightness": 13.7,
+    "saturation": 25.7
+  },
+  {
+    "index": 75,
+    "wplaceId": 76,
+    "hex": "#111318",
+    "rgb": [
+      17,
+      19,
+      24
+    ],
+    "zh": "鸦羽黑",
+    "en": "Raven Black",
+    "category": "gray",
+    "hue": 222.9,
+    "lightness": 8.0,
+    "saturation": 17.1
+  },
+  {
+    "index": 76,
+    "wplaceId": 77,
+    "hex": "#FAF6F0",
+    "rgb": [
+      250,
+      246,
+      240
+    ],
+    "zh": "羊皮纸白",
+    "en": "Parchment",
+    "category": "gray",
+    "hue": 36.0,
+    "lightness": 96.1,
+    "saturation": 50.0
+  },
+  {
+    "index": 77,
+    "wplaceId": 78,
+    "hex": "#EFEBE4",
+    "rgb": [
+      239,
+      235,
+      228
+    ],
+    "zh": "暖米白",
+    "en": "Almond White",
+    "category": "gray",
+    "hue": 38.2,
+    "lightness": 91.6,
+    "saturation": 25.6
+  },
+  {
+    "index": 78,
+    "wplaceId": 79,
+    "hex": "#DCD6CC",
+    "rgb": [
+      220,
+      214,
+      204
+    ],
+    "zh": "暖石灰",
+    "en": "Bone Gray",
+    "category": "gray",
+    "hue": 37.5,
+    "lightness": 83.1,
+    "saturation": 18.6
+  },
+  {
+    "index": 79,
+    "wplaceId": 80,
+    "hex": "#B8B0A4",
+    "rgb": [
+      184,
+      176,
+      164
+    ],
+    "zh": "暖亚麻灰",
+    "en": "Warm Linen",
+    "category": "gray",
+    "hue": 36.0,
+    "lightness": 68.2,
+    "saturation": 12.3
+  },
+  {
+    "index": 80,
+    "wplaceId": 81,
+    "hex": "#8C8275",
+    "rgb": [
+      140,
+      130,
+      117
+    ],
+    "zh": "暖岩灰",
+    "en": "Stone Gray",
+    "category": "gray",
+    "hue": 33.9,
+    "lightness": 50.4,
+    "saturation": 9.1
+  },
+  {
+    "index": 81,
+    "wplaceId": 82,
+    "hex": "#635B51",
+    "rgb": [
+      99,
+      91,
+      81
+    ],
+    "zh": "烟熏褐灰",
+    "en": "Smoky Umber",
+    "category": "gray",
+    "hue": 33.3,
+    "lightness": 35.3,
+    "saturation": 10.0
+  },
+  {
+    "index": 82,
+    "wplaceId": 83,
+    "hex": "#3B332B",
+    "rgb": [
+      59,
+      51,
+      43
+    ],
+    "zh": "煤烟棕黑",
+    "en": "Soot Brown",
+    "category": "gray",
+    "hue": 30.0,
+    "lightness": 20.0,
+    "saturation": 15.7
+  },
+  {
+    "index": 83,
+    "wplaceId": 84,
+    "hex": "#211A1D",
+    "rgb": [
+      33,
+      26,
+      29
+    ],
+    "zh": "墨紫黑线",
+    "en": "Lineart Plum",
+    "category": "gray",
+    "hue": 334.3,
+    "lightness": 11.6,
+    "saturation": 11.9
+  },
+  {
+    "index": 84,
+    "wplaceId": 85,
+    "hex": "#FFF5EE",
+    "rgb": [
+      255,
+      245,
+      238
+    ],
+    "zh": "瓷白肌",
+    "en": "Porcelain Skin",
+    "category": "skin",
+    "hue": 24.7,
+    "lightness": 96.7,
+    "saturation": 100.0
+  },
+  {
+    "index": 85,
+    "wplaceId": 86,
+    "hex": "#FFEEE2",
+    "rgb": [
+      255,
+      238,
+      226
+    ],
+    "zh": "冷白肤色",
+    "en": "Cool Fair",
+    "category": "skin",
+    "hue": 24.8,
+    "lightness": 94.3,
+    "saturation": 100.0
+  },
+  {
+    "index": 86,
+    "wplaceId": 87,
+    "hex": "#FFE5D4",
+    "rgb": [
+      255,
+      229,
+      212
+    ],
+    "zh": "奶杏肤色",
+    "en": "Bisque Skin",
+    "category": "skin",
+    "hue": 23.7,
+    "lightness": 91.6,
+    "saturation": 100.0
+  },
+  {
+    "index": 87,
+    "wplaceId": 88,
+    "hex": "#FFD7BE",
+    "rgb": [
+      255,
+      215,
+      190
+    ],
+    "zh": "柔肤浅调",
+    "en": "Soft Flesh",
+    "category": "skin",
+    "hue": 23.1,
+    "lightness": 87.3,
+    "saturation": 100.0
+  },
+  {
+    "index": 88,
+    "wplaceId": 89,
+    "hex": "#FFC8A8",
+    "rgb": [
+      255,
+      200,
+      168
+    ],
+    "zh": "暖桃肌",
+    "en": "Apricot Skin",
+    "category": "skin",
+    "hue": 22.1,
+    "lightness": 82.9,
+    "saturation": 100.0
+  },
+  {
+    "index": 89,
+    "wplaceId": 90,
+    "hex": "#F7B794",
+    "rgb": [
+      247,
+      183,
+      148
+    ],
+    "zh": "清透中肤",
+    "en": "Natural Buff",
+    "category": "skin",
+    "hue": 21.2,
+    "lightness": 77.5,
+    "saturation": 86.1
+  },
+  {
+    "index": 90,
+    "wplaceId": 91,
+    "hex": "#EBA07A",
+    "rgb": [
+      235,
+      160,
+      122
+    ],
+    "zh": "珊瑚肤影",
+    "en": "Coral Shade",
+    "category": "skin",
+    "hue": 20.2,
+    "lightness": 70.0,
+    "saturation": 73.9
+  },
+  {
+    "index": 91,
+    "wplaceId": 92,
+    "hex": "#DE8B68",
+    "rgb": [
+      222,
+      139,
+      104
+    ],
+    "zh": "血色暗部",
+    "en": "Subsurface Rose",
+    "category": "skin",
+    "hue": 17.8,
+    "lightness": 63.9,
+    "saturation": 64.1
+  },
+  {
+    "index": 92,
+    "wplaceId": 93,
+    "hex": "#C97556",
+    "rgb": [
+      201,
+      117,
+      86
+    ],
+    "zh": "赤陶肤影",
+    "en": "Terracotta Skin",
+    "category": "skin",
+    "hue": 16.2,
+    "lightness": 56.3,
+    "saturation": 51.6
+  },
+  {
+    "index": 93,
+    "wplaceId": 94,
+    "hex": "#AD5D45",
+    "rgb": [
+      173,
+      93,
+      69
+    ],
+    "zh": "暖红棕影",
+    "en": "Sienna Shadow",
+    "category": "skin",
+    "hue": 13.8,
+    "lightness": 47.5,
+    "saturation": 43.0
+  },
+  {
+    "index": 94,
+    "wplaceId": 95,
+    "hex": "#8C4633",
+    "rgb": [
+      140,
+      70,
+      51
+    ],
+    "zh": "深棕肤影",
+    "en": "Umber Skin",
+    "category": "skin",
+    "hue": 12.8,
+    "lightness": 37.5,
+    "saturation": 46.6
+  },
+  {
+    "index": 95,
+    "wplaceId": 96,
+    "hex": "#693224",
+    "rgb": [
+      105,
+      50,
+      36
+    ],
+    "zh": "浓咖肤影",
+    "en": "Deep Mahogany",
+    "category": "skin",
+    "hue": 12.2,
+    "lightness": 27.6,
+    "saturation": 48.9
+  },
+  {
+    "index": 96,
+    "wplaceId": 97,
+    "hex": "#F9E4C8",
+    "rgb": [
+      249,
+      228,
+      200
+    ],
+    "zh": "亚麻浅金发",
+    "en": "Platinum Blonde",
+    "category": "skin",
+    "hue": 34.3,
+    "lightness": 88.0,
+    "saturation": 80.3
+  },
+  {
+    "index": 97,
+    "wplaceId": 98,
+    "hex": "#F2CE99",
+    "rgb": [
+      242,
+      206,
+      153
+    ],
+    "zh": "香槟金发",
+    "en": "Champagne Hair",
+    "category": "skin",
+    "hue": 35.7,
+    "lightness": 77.5,
+    "saturation": 77.4
+  },
+  {
+    "index": 98,
+    "wplaceId": 99,
+    "hex": "#E0AE68",
+    "rgb": [
+      224,
+      174,
+      104
+    ],
+    "zh": "蜂蜜金发",
+    "en": "Honey Blonde",
+    "category": "skin",
+    "hue": 35.0,
+    "lightness": 64.3,
+    "saturation": 65.9
+  },
+  {
+    "index": 99,
+    "wplaceId": 100,
+    "hex": "#C48B45",
+    "rgb": [
+      196,
+      139,
+      69
+    ],
+    "zh": "栗金发",
+    "en": "Dirty Blonde",
+    "category": "skin",
+    "hue": 33.1,
+    "lightness": 52.0,
+    "saturation": 51.8
+  },
+  {
+    "index": 100,
+    "wplaceId": 101,
+    "hex": "#9C632E",
+    "rgb": [
+      156,
+      99,
+      46
+    ],
+    "zh": "榛果棕发",
+    "en": "Hazelnut Hair",
+    "category": "skin",
+    "hue": 28.9,
+    "lightness": 39.6,
+    "saturation": 54.5
+  },
+  {
+    "index": 101,
+    "wplaceId": 102,
+    "hex": "#73421B",
+    "rgb": [
+      115,
+      66,
+      27
+    ],
+    "zh": "胡桃木发",
+    "en": "Walnut Hair",
+    "category": "skin",
+    "hue": 26.6,
+    "lightness": 27.8,
+    "saturation": 62.0
+  },
+  {
+    "index": 102,
+    "wplaceId": 103,
+    "hex": "#F7D4D8",
+    "rgb": [
+      247,
+      212,
+      216
+    ],
+    "zh": "冷调腮红",
+    "en": "Cool Blush",
+    "category": "skin",
+    "hue": 353.1,
+    "lightness": 90.0,
+    "saturation": 68.6
+  },
+  {
+    "index": 103,
+    "wplaceId": 104,
+    "hex": "#F2A7B3",
+    "rgb": [
+      242,
+      167,
+      179
+    ],
+    "zh": "少女腮红",
+    "en": "Maiden Blush",
+    "category": "skin",
+    "hue": 350.4,
+    "lightness": 80.2,
+    "saturation": 74.3
+  },
+  {
+    "index": 104,
+    "wplaceId": 105,
+    "hex": "#E07A8C",
+    "rgb": [
+      224,
+      122,
+      140
+    ],
+    "zh": "豆沙唇色",
+    "en": "Dusty Rose Lip",
+    "category": "skin",
+    "hue": 349.4,
+    "lightness": 67.8,
+    "saturation": 62.2
+  },
+  {
+    "index": 105,
+    "wplaceId": 106,
+    "hex": "#C25268",
+    "rgb": [
+      194,
+      82,
+      104
+    ],
+    "zh": "莓果唇色",
+    "en": "Berry Lip",
+    "category": "skin",
+    "hue": 348.2,
+    "lightness": 54.1,
+    "saturation": 47.9
+  },
+  {
+    "index": 106,
+    "wplaceId": 107,
+    "hex": "#EAD7C5",
+    "rgb": [
+      234,
+      215,
+      197
+    ],
+    "zh": "冷调米肤",
+    "en": "Oatmeal Skin",
+    "category": "skin",
+    "hue": 29.2,
+    "lightness": 84.5,
+    "saturation": 46.8
+  },
+  {
+    "index": 107,
+    "wplaceId": 108,
+    "hex": "#C7A78B",
+    "rgb": [
+      199,
+      167,
+      139
+    ],
+    "zh": "橄榄麦肤",
+    "en": "Olive Tan",
+    "category": "skin",
+    "hue": 28.0,
+    "lightness": 66.3,
+    "saturation": 34.9
+  },
+  {
+    "index": 108,
+    "wplaceId": 109,
+    "hex": "#FFE4EC",
+    "rgb": [
+      255,
+      228,
+      236
+    ],
+    "zh": "雾樱白粉",
+    "en": "Misty Sakura",
+    "category": "red",
+    "hue": 342.2,
+    "lightness": 94.7,
+    "saturation": 100.0
+  },
+  {
+    "index": 109,
+    "wplaceId": 110,
+    "hex": "#FFB3C6",
+    "rgb": [
+      255,
+      179,
+      198
+    ],
+    "zh": "初樱粉",
+    "en": "Sakura Petal",
+    "category": "red",
+    "hue": 345.0,
+    "lightness": 85.1,
+    "saturation": 100.0
+  },
+  {
+    "index": 110,
+    "wplaceId": 111,
+    "hex": "#FF85A1",
+    "rgb": [
+      255,
+      133,
+      161
+    ],
+    "zh": "火烈鸟粉",
+    "en": "Flamingo",
+    "category": "red",
+    "hue": 346.2,
+    "lightness": 76.1,
+    "saturation": 100.0
+  },
+  {
+    "index": 111,
+    "wplaceId": 112,
+    "hex": "#FF4D6D",
+    "rgb": [
+      255,
+      77,
+      109
+    ],
+    "zh": "西瓜红",
+    "en": "Watermelon",
+    "category": "red",
+    "hue": 349.2,
+    "lightness": 65.1,
+    "saturation": 100.0
+  },
+  {
+    "index": 112,
+    "wplaceId": 113,
+    "hex": "#FF1E56",
+    "rgb": [
+      255,
+      30,
+      86
+    ],
+    "zh": "霓虹玫红",
+    "en": "Neon Crimson",
+    "category": "red",
+    "hue": 345.1,
+    "lightness": 55.9,
+    "saturation": 100.0
+  },
+  {
+    "index": 113,
+    "wplaceId": 114,
+    "hex": "#D90429",
+    "rgb": [
+      217,
+      4,
+      41
+    ],
+    "zh": "帝国红",
+    "en": "Imperial Red",
+    "category": "red",
+    "hue": 349.6,
+    "lightness": 43.3,
+    "saturation": 96.4
+  },
+  {
+    "index": 114,
+    "wplaceId": 115,
+    "hex": "#A4133C",
+    "rgb": [
+      164,
+      19,
+      60
+    ],
+    "zh": "红宝石",
+    "en": "Ruby Red",
+    "category": "red",
+    "hue": 343.0,
+    "lightness": 35.9,
+    "saturation": 79.2
+  },
+  {
+    "index": 115,
+    "wplaceId": 116,
+    "hex": "#800F2F",
+    "rgb": [
+      128,
+      15,
+      47
+    ],
+    "zh": "勃艮第酒红",
+    "en": "Burgundy",
+    "category": "red",
+    "hue": 343.0,
+    "lightness": 28.0,
+    "saturation": 79.0
+  },
+  {
+    "index": 116,
+    "wplaceId": 117,
+    "hex": "#590D22",
+    "rgb": [
+      89,
+      13,
+      34
+    ],
+    "zh": "黑樱桃",
+    "en": "Black Cherry",
+    "category": "red",
+    "hue": 343.4,
+    "lightness": 20.0,
+    "saturation": 74.5
+  },
+  {
+    "index": 117,
+    "wplaceId": 118,
+    "hex": "#3B0412",
+    "rgb": [
+      59,
+      4,
+      18
+    ],
+    "zh": "暗血红",
+    "en": "Blood Shadow",
+    "category": "red",
+    "hue": 344.7,
+    "lightness": 12.4,
+    "saturation": 87.3
+  },
+  {
+    "index": 118,
+    "wplaceId": 119,
+    "hex": "#FFD6D6",
+    "rgb": [
+      255,
+      214,
+      214
+    ],
+    "zh": "浅珊粉",
+    "en": "Baby Coral",
+    "category": "red",
+    "hue": 0.0,
+    "lightness": 92.0,
+    "saturation": 100.0
+  },
+  {
+    "index": 119,
+    "wplaceId": 120,
+    "hex": "#FFA5A5",
+    "rgb": [
+      255,
+      165,
+      165
+    ],
+    "zh": "鲑鱼浅红",
+    "en": "Light Salmon",
+    "category": "red",
+    "hue": 0.0,
+    "lightness": 82.4,
+    "saturation": 100.0
+  },
+  {
+    "index": 120,
+    "wplaceId": 121,
+    "hex": "#FA7070",
+    "rgb": [
+      250,
+      112,
+      112
+    ],
+    "zh": "山茶红",
+    "en": "Camellia",
+    "category": "red",
+    "hue": 0.0,
+    "lightness": 71.0,
+    "saturation": 93.2
+  },
+  {
+    "index": 121,
+    "wplaceId": 122,
+    "hex": "#EF3B36",
+    "rgb": [
+      239,
+      59,
+      54
+    ],
+    "zh": "朱砂红",
+    "en": "Cinnabar",
+    "category": "red",
+    "hue": 1.6,
+    "lightness": 57.5,
+    "saturation": 85.3
+  },
+  {
+    "index": 122,
+    "wplaceId": 123,
+    "hex": "#C92A2A",
+    "rgb": [
+      201,
+      42,
+      42
+    ],
+    "zh": "石榴红",
+    "en": "Pomegranate",
+    "category": "red",
+    "hue": 0.0,
+    "lightness": 47.6,
+    "saturation": 65.4
+  },
+  {
+    "index": 123,
+    "wplaceId": 124,
+    "hex": "#991B1B",
+    "rgb": [
+      153,
+      27,
+      27
+    ],
+    "zh": "铁锈暗红",
+    "en": "Carmine Dark",
+    "category": "red",
+    "hue": 0.0,
+    "lightness": 35.3,
+    "saturation": 70.0
+  },
+  {
+    "index": 124,
+    "wplaceId": 125,
+    "hex": "#611111",
+    "rgb": [
+      97,
+      17,
+      17
+    ],
+    "zh": "干涸红影",
+    "en": "Oxblood",
+    "category": "red",
+    "hue": 0.0,
+    "lightness": 22.4,
+    "saturation": 70.2
+  },
+  {
+    "index": 125,
+    "wplaceId": 126,
+    "hex": "#E5989B",
+    "rgb": [
+      229,
+      152,
+      155
+    ],
+    "zh": "干燥玫瑰",
+    "en": "Old Rose",
+    "category": "red",
+    "hue": 357.7,
+    "lightness": 74.7,
+    "saturation": 59.7
+  },
+  {
+    "index": 126,
+    "wplaceId": 127,
+    "hex": "#B56576",
+    "rgb": [
+      181,
+      101,
+      118
+    ],
+    "zh": "烟粉紫红",
+    "en": "Mauvewood",
+    "category": "red",
+    "hue": 347.2,
+    "lightness": 55.3,
+    "saturation": 35.1
+  },
+  {
+    "index": 127,
+    "wplaceId": 128,
+    "hex": "#6D2E46",
+    "rgb": [
+      109,
+      46,
+      70
+    ],
+    "zh": "梅子酒红",
+    "en": "Plum Wine",
+    "category": "red",
+    "hue": 337.1,
+    "lightness": 30.4,
+    "saturation": 40.6
+  },
+  {
+    "index": 128,
+    "wplaceId": 129,
+    "hex": "#FFF0E5",
+    "rgb": [
+      255,
+      240,
+      229
+    ],
+    "zh": "蜜杏雾白",
+    "en": "Seashell",
+    "category": "orange",
+    "hue": 25.4,
+    "lightness": 94.9,
+    "saturation": 100.0
+  },
+  {
+    "index": 129,
+    "wplaceId": 130,
+    "hex": "#FFD1B3",
+    "rgb": [
+      255,
+      209,
+      179
+    ],
+    "zh": "杏子奶昔",
+    "en": "Apricot Cream",
+    "category": "orange",
+    "hue": 23.7,
+    "lightness": 85.1,
+    "saturation": 100.0
+  },
+  {
+    "index": 130,
+    "wplaceId": 131,
+    "hex": "#FFB085",
+    "rgb": [
+      255,
+      176,
+      133
+    ],
+    "zh": "蜜瓜橙",
+    "en": "Melon",
+    "category": "orange",
+    "hue": 21.1,
+    "lightness": 76.1,
+    "saturation": 100.0
+  },
+  {
+    "index": 131,
+    "wplaceId": 132,
+    "hex": "#FF9248",
+    "rgb": [
+      255,
+      146,
+      72
+    ],
+    "zh": "柑橘橙",
+    "en": "Tangerine",
+    "category": "orange",
+    "hue": 24.3,
+    "lightness": 64.1,
+    "saturation": 100.0
+  },
+  {
+    "index": 132,
+    "wplaceId": 133,
+    "hex": "#FF6D00",
+    "rgb": [
+      255,
+      109,
+      0
+    ],
+    "zh": "琥珀鲜橙",
+    "en": "Safety Orange",
+    "category": "orange",
+    "hue": 25.6,
+    "lightness": 50.0,
+    "saturation": 100.0
+  },
+  {
+    "index": 133,
+    "wplaceId": 134,
+    "hex": "#E65100",
+    "rgb": [
+      230,
+      81,
+      0
+    ],
+    "zh": "柿子橙",
+    "en": "Persimmon",
+    "category": "orange",
+    "hue": 21.1,
+    "lightness": 45.1,
+    "saturation": 100.0
+  },
+  {
+    "index": 134,
+    "wplaceId": 135,
+    "hex": "#BF360C",
+    "rgb": [
+      191,
+      54,
+      12
+    ],
+    "zh": "赤铁锈橙",
+    "en": "Burnt Orange",
+    "category": "orange",
+    "hue": 14.1,
+    "lightness": 39.8,
+    "saturation": 88.2
+  },
+  {
+    "index": 135,
+    "wplaceId": 136,
+    "hex": "#872308",
+    "rgb": [
+      135,
+      35,
+      8
+    ],
+    "zh": "红炉暗橙",
+    "en": "Furnace Rust",
+    "category": "orange",
+    "hue": 12.8,
+    "lightness": 28.0,
+    "saturation": 88.8
+  },
+  {
+    "index": 136,
+    "wplaceId": 137,
+    "hex": "#4E1405",
+    "rgb": [
+      78,
+      20,
+      5
+    ],
+    "zh": "焦糖暗褐",
+    "en": "Scorched Rust",
+    "category": "orange",
+    "hue": 12.3,
+    "lightness": 16.3,
+    "saturation": 88.0
+  },
+  {
+    "index": 137,
+    "wplaceId": 138,
+    "hex": "#FF7F50",
+    "rgb": [
+      255,
+      127,
+      80
+    ],
+    "zh": "鲜珊瑚",
+    "en": "Coral",
+    "category": "orange",
+    "hue": 16.1,
+    "lightness": 65.7,
+    "saturation": 100.0
+  },
+  {
+    "index": 138,
+    "wplaceId": 139,
+    "hex": "#F46036",
+    "rgb": [
+      244,
+      96,
+      54
+    ],
+    "zh": "丹霞橙",
+    "en": "Mandarin",
+    "category": "orange",
+    "hue": 13.3,
+    "lightness": 58.4,
+    "saturation": 89.6
+  },
+  {
+    "index": 139,
+    "wplaceId": 140,
+    "hex": "#D94E28",
+    "rgb": [
+      217,
+      78,
+      40
+    ],
+    "zh": "赤陶橙",
+    "en": "Terracotta",
+    "category": "orange",
+    "hue": 12.9,
+    "lightness": 50.4,
+    "saturation": 70.0
+  },
+  {
+    "index": 140,
+    "wplaceId": 141,
+    "hex": "#B33F1E",
+    "rgb": [
+      179,
+      63,
+      30
+    ],
+    "zh": "砖窑红橙",
+    "en": "Brick Kiln",
+    "category": "orange",
+    "hue": 13.3,
+    "lightness": 41.0,
+    "saturation": 71.3
+  },
+  {
+    "index": 141,
+    "wplaceId": 142,
+    "hex": "#E07A5F",
+    "rgb": [
+      224,
+      122,
+      95
+    ],
+    "zh": "陶土粉橙",
+    "en": "Sunbaked Clay",
+    "category": "orange",
+    "hue": 12.6,
+    "lightness": 62.5,
+    "saturation": 67.5
+  },
+  {
+    "index": 142,
+    "wplaceId": 143,
+    "hex": "#C85A32",
+    "rgb": [
+      200,
+      90,
+      50
+    ],
+    "zh": "赤铜色",
+    "en": "Copper",
+    "category": "orange",
+    "hue": 16.0,
+    "lightness": 49.0,
+    "saturation": 60.0
+  },
+  {
+    "index": 143,
+    "wplaceId": 144,
+    "hex": "#9A3B1E",
+    "rgb": [
+      154,
+      59,
+      30
+    ],
+    "zh": "褐铁矿",
+    "en": "Ochre Rust",
+    "category": "orange",
+    "hue": 14.0,
+    "lightness": 36.1,
+    "saturation": 67.4
+  },
+  {
+    "index": 144,
+    "wplaceId": 145,
+    "hex": "#FFFDF0",
+    "rgb": [
+      255,
+      253,
+      240
+    ],
+    "zh": "象牙高光",
+    "en": "Ivory Glow",
+    "category": "yellow",
+    "hue": 52.0,
+    "lightness": 97.1,
+    "saturation": 100.0
+  },
+  {
+    "index": 145,
+    "wplaceId": 146,
+    "hex": "#FFF3B0",
+    "rgb": [
+      255,
+      243,
+      176
+    ],
+    "zh": "香草奶油",
+    "en": "Vanilla",
+    "category": "yellow",
+    "hue": 50.9,
+    "lightness": 84.5,
+    "saturation": 100.0
+  },
+  {
+    "index": 146,
+    "wplaceId": 147,
+    "hex": "#FFE66D",
+    "rgb": [
+      255,
+      230,
+      109
+    ],
+    "zh": "向日葵浅黄",
+    "en": "Maize",
+    "category": "yellow",
+    "hue": 49.7,
+    "lightness": 71.4,
+    "saturation": 100.0
+  },
+  {
+    "index": 147,
+    "wplaceId": 148,
+    "hex": "#FFC300",
+    "rgb": [
+      255,
+      195,
+      0
+    ],
+    "zh": "皇室金黄",
+    "en": "Mikado Gold",
+    "category": "yellow",
+    "hue": 45.9,
+    "lightness": 50.0,
+    "saturation": 100.0
+  },
+  {
+    "index": 148,
+    "wplaceId": 149,
+    "hex": "#FFAA00",
+    "rgb": [
+      255,
+      170,
+      0
+    ],
+    "zh": "琥珀金",
+    "en": "Amber",
+    "category": "yellow",
+    "hue": 40.0,
+    "lightness": 50.0,
+    "saturation": 100.0
+  },
+  {
+    "index": 149,
+    "wplaceId": 150,
+    "hex": "#E08E00",
+    "rgb": [
+      224,
+      142,
+      0
+    ],
+    "zh": "古董金",
+    "en": "Harvest Gold",
+    "category": "yellow",
+    "hue": 38.0,
+    "lightness": 43.9,
+    "saturation": 100.0
+  },
+  {
+    "index": 150,
+    "wplaceId": 151,
+    "hex": "#B86E00",
+    "rgb": [
+      184,
+      110,
+      0
+    ],
+    "zh": "黄铜暗金",
+    "en": "Dark Goldenrod",
+    "category": "yellow",
+    "hue": 35.9,
+    "lightness": 36.1,
+    "saturation": 100.0
+  },
+  {
+    "index": 151,
+    "wplaceId": 152,
+    "hex": "#8A4F00",
+    "rgb": [
+      138,
+      79,
+      0
+    ],
+    "zh": "褐琥珀",
+    "en": "Raw Sienna",
+    "category": "yellow",
+    "hue": 34.3,
+    "lightness": 27.1,
+    "saturation": 100.0
+  },
+  {
+    "index": 152,
+    "wplaceId": 153,
+    "hex": "#5C3300",
+    "rgb": [
+      92,
+      51,
+      0
+    ],
+    "zh": "暗金阴影",
+    "en": "Bistre",
+    "category": "yellow",
+    "hue": 33.3,
+    "lightness": 18.0,
+    "saturation": 100.0
+  },
+  {
+    "index": 153,
+    "wplaceId": 154,
+    "hex": "#F4E285",
+    "rgb": [
+      244,
+      226,
+      133
+    ],
+    "zh": "鹅黄",
+    "en": "Flax",
+    "category": "yellow",
+    "hue": 50.3,
+    "lightness": 73.9,
+    "saturation": 83.5
+  },
+  {
+    "index": 154,
+    "wplaceId": 155,
+    "hex": "#E9C46A",
+    "rgb": [
+      233,
+      196,
+      106
+    ],
+    "zh": "沙漠金",
+    "en": "Sand Gold",
+    "category": "yellow",
+    "hue": 42.5,
+    "lightness": 66.5,
+    "saturation": 74.3
+  },
+  {
+    "index": 155,
+    "wplaceId": 156,
+    "hex": "#D4A338",
+    "rgb": [
+      212,
+      163,
+      56
+    ],
+    "zh": "黄赭石",
+    "en": "Yellow Ochre",
+    "category": "yellow",
+    "hue": 41.2,
+    "lightness": 52.5,
+    "saturation": 64.5
+  },
+  {
+    "index": 156,
+    "wplaceId": 157,
+    "hex": "#A87C28",
+    "rgb": [
+      168,
+      124,
+      40
+    ],
+    "zh": "青铜金",
+    "en": "Antique Brass",
+    "category": "yellow",
+    "hue": 39.4,
+    "lightness": 40.8,
+    "saturation": 61.5
+  },
+  {
+    "index": 157,
+    "wplaceId": 158,
+    "hex": "#7D5A18",
+    "rgb": [
+      125,
+      90,
+      24
+    ],
+    "zh": "暗芥末棕",
+    "en": "Dark Mustard",
+    "category": "yellow",
+    "hue": 39.2,
+    "lightness": 29.2,
+    "saturation": 67.8
+  },
+  {
+    "index": 158,
+    "wplaceId": 159,
+    "hex": "#FFEE32",
+    "rgb": [
+      255,
+      238,
+      50
+    ],
+    "zh": "荧光柠檬",
+    "en": "Cyber Yellow",
+    "category": "yellow",
+    "hue": 55.0,
+    "lightness": 59.8,
+    "saturation": 100.0
+  },
+  {
+    "index": 159,
+    "wplaceId": 160,
+    "hex": "#C9B800",
+    "rgb": [
+      201,
+      184,
+      0
+    ],
+    "zh": "橄榄金",
+    "en": "Citrine",
+    "category": "yellow",
+    "hue": 54.9,
+    "lightness": 39.4,
+    "saturation": 100.0
+  },
+  {
+    "index": 160,
+    "wplaceId": 161,
+    "hex": "#F1F8E9",
+    "rgb": [
+      241,
+      248,
+      233
+    ],
+    "zh": "露水嫩白",
+    "en": "Honeydew",
+    "category": "green",
+    "hue": 88.0,
+    "lightness": 94.3,
+    "saturation": 51.7
+  },
+  {
+    "index": 161,
+    "wplaceId": 162,
+    "hex": "#DCEDC8",
+    "rgb": [
+      220,
+      237,
+      200
+    ],
+    "zh": "青苹果浅绿",
+    "en": "Sprout",
+    "category": "green",
+    "hue": 87.6,
+    "lightness": 85.7,
+    "saturation": 50.7
+  },
+  {
+    "index": 162,
+    "wplaceId": 163,
+    "hex": "#C5E1A5",
+    "rgb": [
+      197,
+      225,
+      165
+    ],
+    "zh": "开心果绿",
+    "en": "Pistachio",
+    "category": "green",
+    "hue": 88.0,
+    "lightness": 76.5,
+    "saturation": 50.0
+  },
+  {
+    "index": 163,
+    "wplaceId": 164,
+    "hex": "#AED581",
+    "rgb": [
+      174,
+      213,
+      129
+    ],
+    "zh": "抹茶亮绿",
+    "en": "Matcha",
+    "category": "green",
+    "hue": 87.9,
+    "lightness": 67.1,
+    "saturation": 50.0
+  },
+  {
+    "index": 164,
+    "wplaceId": 165,
+    "hex": "#9CCC65",
+    "rgb": [
+      156,
+      204,
+      101
+    ],
+    "zh": "嫩芽绿",
+    "en": "Olivine",
+    "category": "green",
+    "hue": 88.0,
+    "lightness": 59.8,
+    "saturation": 50.2
+  },
+  {
+    "index": 165,
+    "wplaceId": 166,
+    "hex": "#7CB342",
+    "rgb": [
+      124,
+      179,
+      66
+    ],
+    "zh": "苹果绿",
+    "en": "Apple Green",
+    "category": "green",
+    "hue": 89.2,
+    "lightness": 48.0,
+    "saturation": 46.1
+  },
+  {
+    "index": 166,
+    "wplaceId": 167,
+    "hex": "#558B2F",
+    "rgb": [
+      85,
+      139,
+      47
+    ],
+    "zh": "叶绿",
+    "en": "Sap Green",
+    "category": "green",
+    "hue": 95.2,
+    "lightness": 36.5,
+    "saturation": 49.5
+  },
+  {
+    "index": 167,
+    "wplaceId": 168,
+    "hex": "#33691E",
+    "rgb": [
+      51,
+      105,
+      30
+    ],
+    "zh": "丛林深绿",
+    "en": "Hunter Green",
+    "category": "green",
+    "hue": 103.2,
+    "lightness": 26.5,
+    "saturation": 55.6
+  },
+  {
+    "index": 168,
+    "wplaceId": 169,
+    "hex": "#1B4314",
+    "rgb": [
+      27,
+      67,
+      20
+    ],
+    "zh": "暗林绿",
+    "en": "Deep Woods",
+    "category": "green",
+    "hue": 111.1,
+    "lightness": 17.1,
+    "saturation": 54.0
+  },
+  {
+    "index": 169,
+    "wplaceId": 170,
+    "hex": "#0D260A",
+    "rgb": [
+      13,
+      38,
+      10
+    ],
+    "zh": "深渊森林",
+    "en": "Forest Abyss",
+    "category": "green",
+    "hue": 113.6,
+    "lightness": 9.4,
+    "saturation": 58.3
+  },
+  {
+    "index": 170,
+    "wplaceId": 171,
+    "hex": "#B9FBC0",
+    "rgb": [
+      185,
+      251,
+      192
+    ],
+    "zh": "薄荷冰绿",
+    "en": "Magic Mint",
+    "category": "green",
+    "hue": 126.4,
+    "lightness": 85.5,
+    "saturation": 89.2
+  },
+  {
+    "index": 171,
+    "wplaceId": 172,
+    "hex": "#52B788",
+    "rgb": [
+      82,
+      183,
+      136
+    ],
+    "zh": "高山草甸",
+    "en": "Mint Leaf",
+    "category": "green",
+    "hue": 152.1,
+    "lightness": 52.0,
+    "saturation": 41.2
+  },
+  {
+    "index": 172,
+    "wplaceId": 173,
+    "hex": "#40916C",
+    "rgb": [
+      64,
+      145,
+      108
+    ],
+    "zh": "翡翠绿",
+    "en": "Viridian",
+    "category": "green",
+    "hue": 152.6,
+    "lightness": 41.0,
+    "saturation": 38.8
+  },
+  {
+    "index": 173,
+    "wplaceId": 174,
+    "hex": "#2D6A4F",
+    "rgb": [
+      45,
+      106,
+      79
+    ],
+    "zh": "冷杉绿",
+    "en": "Pine Green",
+    "category": "green",
+    "hue": 153.4,
+    "lightness": 29.6,
+    "saturation": 40.4
+  },
+  {
+    "index": 174,
+    "wplaceId": 175,
+    "hex": "#1B4332",
+    "rgb": [
+      27,
+      67,
+      50
+    ],
+    "zh": "墨绿",
+    "en": "Brunswick Green",
+    "category": "green",
+    "hue": 154.5,
+    "lightness": 18.4,
+    "saturation": 42.6
+  },
+  {
+    "index": 175,
+    "wplaceId": 176,
+    "hex": "#081C15",
+    "rgb": [
+      8,
+      28,
+      21
+    ],
+    "zh": "鸦绿黑",
+    "en": "Jungle Ink",
+    "category": "green",
+    "hue": 159.0,
+    "lightness": 7.1,
+    "saturation": 55.6
+  },
+  {
+    "index": 176,
+    "wplaceId": 177,
+    "hex": "#D9ED92",
+    "rgb": [
+      217,
+      237,
+      146
+    ],
+    "zh": "柳芽黄绿",
+    "en": "Mindaro",
+    "category": "green",
+    "hue": 73.2,
+    "lightness": 75.1,
+    "saturation": 71.7
+  },
+  {
+    "index": 177,
+    "wplaceId": 178,
+    "hex": "#B5E48C",
+    "rgb": [
+      181,
+      228,
+      140
+    ],
+    "zh": "青柠抹茶",
+    "en": "Key Lime",
+    "category": "green",
+    "hue": 92.0,
+    "lightness": 72.2,
+    "saturation": 62.0
+  },
+  {
+    "index": 178,
+    "wplaceId": 179,
+    "hex": "#76C893",
+    "rgb": [
+      118,
+      200,
+      147
+    ],
+    "zh": "碧玉绿",
+    "en": "Shamrock",
+    "category": "green",
+    "hue": 141.2,
+    "lightness": 62.4,
+    "saturation": 42.7
+  },
+  {
+    "index": 179,
+    "wplaceId": 180,
+    "hex": "#A3B18A",
+    "rgb": [
+      163,
+      177,
+      138
+    ],
+    "zh": "鼠尾草绿",
+    "en": "Sage",
+    "category": "green",
+    "hue": 81.5,
+    "lightness": 61.8,
+    "saturation": 20.0
+  },
+  {
+    "index": 180,
+    "wplaceId": 181,
+    "hex": "#6B705C",
+    "rgb": [
+      107,
+      112,
+      92
+    ],
+    "zh": "灰橄榄",
+    "en": "Artichoke",
+    "category": "green",
+    "hue": 75.0,
+    "lightness": 40.0,
+    "saturation": 9.8
+  },
+  {
+    "index": 181,
+    "wplaceId": 182,
+    "hex": "#588157",
+    "rgb": [
+      88,
+      129,
+      87
+    ],
+    "zh": "蕨类绿",
+    "en": "Fern Green",
+    "category": "green",
+    "hue": 118.6,
+    "lightness": 42.4,
+    "saturation": 19.4
+  },
+  {
+    "index": 182,
+    "wplaceId": 183,
+    "hex": "#3A5A40",
+    "rgb": [
+      58,
+      90,
+      64
+    ],
+    "zh": "苔藓暗绿",
+    "en": "Moss Shadow",
+    "category": "green",
+    "hue": 131.2,
+    "lightness": 29.0,
+    "saturation": 21.6
+  },
+  {
+    "index": 183,
+    "wplaceId": 184,
+    "hex": "#4A5D23",
+    "rgb": [
+      74,
+      93,
+      35
+    ],
+    "zh": "军绿橄榄",
+    "en": "Olive Drab",
+    "category": "green",
+    "hue": 79.7,
+    "lightness": 25.1,
+    "saturation": 45.3
+  },
+  {
+    "index": 184,
+    "wplaceId": 185,
+    "hex": "#E0F7FA",
+    "rgb": [
+      224,
+      247,
+      250
+    ],
+    "zh": "冰川白青",
+    "en": "Glacier Cyan",
+    "category": "teal",
+    "hue": 186.9,
+    "lightness": 92.9,
+    "saturation": 72.2
+  },
+  {
+    "index": 185,
+    "wplaceId": 186,
+    "hex": "#80DEEA",
+    "rgb": [
+      128,
+      222,
+      234
+    ],
+    "zh": "浅湖青",
+    "en": "Sky Aqua",
+    "category": "teal",
+    "hue": 186.8,
+    "lightness": 71.0,
+    "saturation": 71.6
+  },
+  {
+    "index": 186,
+    "wplaceId": 187,
+    "hex": "#26C6DA",
+    "rgb": [
+      38,
+      198,
+      218
+    ],
+    "zh": "马尔代夫青",
+    "en": "Turquoise",
+    "category": "teal",
+    "hue": 186.7,
+    "lightness": 50.2,
+    "saturation": 70.9
+  },
+  {
+    "index": 187,
+    "wplaceId": 188,
+    "hex": "#00ACC1",
+    "rgb": [
+      0,
+      172,
+      193
+    ],
+    "zh": "孔雀青",
+    "en": "Pacific Cyan",
+    "category": "teal",
+    "hue": 186.5,
+    "lightness": 37.8,
+    "saturation": 100.0
+  },
+  {
+    "index": 188,
+    "wplaceId": 189,
+    "hex": "#00838F",
+    "rgb": [
+      0,
+      131,
+      143
+    ],
+    "zh": "深海青",
+    "en": "Teal Blue",
+    "category": "teal",
+    "hue": 185.0,
+    "lightness": 28.0,
+    "saturation": 100.0
+  },
+  {
+    "index": 189,
+    "wplaceId": 190,
+    "hex": "#006064",
+    "rgb": [
+      0,
+      96,
+      100
+    ],
+    "zh": "暗孔雀绿",
+    "en": "Deep Petrol",
+    "category": "teal",
+    "hue": 182.4,
+    "lightness": 19.6,
+    "saturation": 100.0
+  },
+  {
+    "index": 190,
+    "wplaceId": 191,
+    "hex": "#00363A",
+    "rgb": [
+      0,
+      54,
+      58
+    ],
+    "zh": "深海墨青",
+    "en": "Abyssal Teal",
+    "category": "teal",
+    "hue": 184.1,
+    "lightness": 11.4,
+    "saturation": 100.0
+  },
+  {
+    "index": 191,
+    "wplaceId": 192,
+    "hex": "#99E2B4",
+    "rgb": [
+      153,
+      226,
+      180
+    ],
+    "zh": "海泡石绿",
+    "en": "Seafoam",
+    "category": "teal",
+    "hue": 142.2,
+    "lightness": 74.3,
+    "saturation": 55.7
+  },
+  {
+    "index": 192,
+    "wplaceId": 193,
+    "hex": "#64DFDF",
+    "rgb": [
+      100,
+      223,
+      223
+    ],
+    "zh": "荧光碧蓝",
+    "en": "Electric Tiffany",
+    "category": "teal",
+    "hue": 180.0,
+    "lightness": 63.3,
+    "saturation": 65.8
+  },
+  {
+    "index": 193,
+    "wplaceId": 194,
+    "hex": "#48BFE3",
+    "rgb": [
+      72,
+      191,
+      227
+    ],
+    "zh": "晴空青蓝",
+    "en": "Aero Cyan",
+    "category": "teal",
+    "hue": 193.9,
+    "lightness": 58.6,
+    "saturation": 73.5
+  },
+  {
+    "index": 194,
+    "wplaceId": 195,
+    "hex": "#00F5D4",
+    "rgb": [
+      0,
+      245,
+      212
+    ],
+    "zh": "赛博薄荷",
+    "en": "Cyber Mint",
+    "category": "teal",
+    "hue": 171.9,
+    "lightness": 48.0,
+    "saturation": 100.0
+  },
+  {
+    "index": 195,
+    "wplaceId": 196,
+    "hex": "#00BBF9",
+    "rgb": [
+      0,
+      187,
+      249
+    ],
+    "zh": "霓虹天青",
+    "en": "Capri Cyan",
+    "category": "teal",
+    "hue": 194.9,
+    "lightness": 48.8,
+    "saturation": 100.0
+  },
+  {
+    "index": 196,
+    "wplaceId": 197,
+    "hex": "#0A9396",
+    "rgb": [
+      10,
+      147,
+      150
+    ],
+    "zh": "青瓷色",
+    "en": "Celadon Teal",
+    "category": "teal",
+    "hue": 181.3,
+    "lightness": 31.4,
+    "saturation": 87.5
+  },
+  {
+    "index": 197,
+    "wplaceId": 198,
+    "hex": "#005F73",
+    "rgb": [
+      0,
+      95,
+      115
+    ],
+    "zh": "蓝绿暗影",
+    "en": "Midnight Petrol",
+    "category": "teal",
+    "hue": 190.4,
+    "lightness": 22.5,
+    "saturation": 100.0
+  },
+  {
+    "index": 198,
+    "wplaceId": 199,
+    "hex": "#5F9EA0",
+    "rgb": [
+      95,
+      158,
+      160
+    ],
+    "zh": "卡其青蓝",
+    "en": "Cadet Teal",
+    "category": "teal",
+    "hue": 181.8,
+    "lightness": 50.0,
+    "saturation": 25.5
+  },
+  {
+    "index": 199,
+    "wplaceId": 200,
+    "hex": "#2F4F4F",
+    "rgb": [
+      47,
+      79,
+      79
+    ],
+    "zh": "暗岩青灰",
+    "en": "Dark Slate Teal",
+    "category": "teal",
+    "hue": 180.0,
+    "lightness": 24.7,
+    "saturation": 25.4
+  },
+  {
+    "index": 200,
+    "wplaceId": 201,
+    "hex": "#E3F2FD",
+    "rgb": [
+      227,
+      242,
+      253
+    ],
+    "zh": "晴云白蓝",
+    "en": "Alice Blue",
+    "category": "blue",
+    "hue": 205.4,
+    "lightness": 94.1,
+    "saturation": 86.7
+  },
+  {
+    "index": 201,
+    "wplaceId": 202,
+    "hex": "#90CAF9",
+    "rgb": [
+      144,
+      202,
+      249
+    ],
+    "zh": "勿忘我浅蓝",
+    "en": "Forget-Me-Not",
+    "category": "blue",
+    "hue": 206.9,
+    "lightness": 77.1,
+    "saturation": 89.7
+  },
+  {
+    "index": 202,
+    "wplaceId": 203,
+    "hex": "#64B5F6",
+    "rgb": [
+      100,
+      181,
+      246
+    ],
+    "zh": "矢车菊亮蓝",
+    "en": "Cornflower",
+    "category": "blue",
+    "hue": 206.7,
+    "lightness": 67.8,
+    "saturation": 89.0
+  },
+  {
+    "index": 203,
+    "wplaceId": 204,
+    "hex": "#42A5F5",
+    "rgb": [
+      66,
+      165,
+      245
+    ],
+    "zh": "蔚蓝",
+    "en": "Azure",
+    "category": "blue",
+    "hue": 206.8,
+    "lightness": 61.0,
+    "saturation": 89.9
+  },
+  {
+    "index": 204,
+    "wplaceId": 205,
+    "hex": "#1E88E5",
+    "rgb": [
+      30,
+      136,
+      229
+    ],
+    "zh": "晴空蓝",
+    "en": "Cerulean",
+    "category": "blue",
+    "hue": 208.0,
+    "lightness": 50.8,
+    "saturation": 79.3
+  },
+  {
+    "index": 205,
+    "wplaceId": 206,
+    "hex": "#1565C0",
+    "rgb": [
+      21,
+      101,
+      192
+    ],
+    "zh": "宝石蓝",
+    "en": "Sapphire",
+    "category": "blue",
+    "hue": 211.9,
+    "lightness": 41.8,
+    "saturation": 80.3
+  },
+  {
+    "index": 206,
+    "wplaceId": 207,
+    "hex": "#0D47A1",
+    "rgb": [
+      13,
+      71,
+      161
+    ],
+    "zh": "皇家深蓝",
+    "en": "Royal Navy",
+    "category": "blue",
+    "hue": 216.5,
+    "lightness": 34.1,
+    "saturation": 85.1
+  },
+  {
+    "index": 207,
+    "wplaceId": 208,
+    "hex": "#072A60",
+    "rgb": [
+      7,
+      42,
+      96
+    ],
+    "zh": "普鲁士蓝",
+    "en": "Prussian Blue",
+    "category": "blue",
+    "hue": 216.4,
+    "lightness": 20.2,
+    "saturation": 86.4
+  },
+  {
+    "index": 208,
+    "wplaceId": 209,
+    "hex": "#031536",
+    "rgb": [
+      3,
+      21,
+      54
+    ],
+    "zh": "午夜深蓝",
+    "en": "Midnight Blue",
+    "category": "blue",
+    "hue": 218.8,
+    "lightness": 11.2,
+    "saturation": 89.5
+  },
+  {
+    "index": 209,
+    "wplaceId": 210,
+    "hex": "#A2D2FF",
+    "rgb": [
+      162,
+      210,
+      255
+    ],
+    "zh": "冰晶蓝",
+    "en": "Uranian Blue",
+    "category": "blue",
+    "hue": 209.0,
+    "lightness": 81.8,
+    "saturation": 100.0
+  },
+  {
+    "index": 210,
+    "wplaceId": 211,
+    "hex": "#4361EE",
+    "rgb": [
+      67,
+      97,
+      238
+    ],
+    "zh": "电光蓝",
+    "en": "Neon Royal",
+    "category": "blue",
+    "hue": 229.5,
+    "lightness": 59.8,
+    "saturation": 83.4
+  },
+  {
+    "index": 211,
+    "wplaceId": 212,
+    "hex": "#3A0CA3",
+    "rgb": [
+      58,
+      12,
+      163
+    ],
+    "zh": "深宙靛蓝",
+    "en": "Zaffre",
+    "category": "blue",
+    "hue": 258.3,
+    "lightness": 34.3,
+    "saturation": 86.3
+  },
+  {
+    "index": 212,
+    "wplaceId": 213,
+    "hex": "#1D3557",
+    "rgb": [
+      29,
+      53,
+      87
+    ],
+    "zh": "海军制服蓝",
+    "en": "Space Cadet",
+    "category": "blue",
+    "hue": 215.2,
+    "lightness": 22.7,
+    "saturation": 50.0
+  },
+  {
+    "index": 213,
+    "wplaceId": 214,
+    "hex": "#457B9D",
+    "rgb": [
+      69,
+      123,
+      157
+    ],
+    "zh": "钢青蓝",
+    "en": "Steel Blue",
+    "category": "blue",
+    "hue": 203.2,
+    "lightness": 44.3,
+    "saturation": 38.9
+  },
+  {
+    "index": 214,
+    "wplaceId": 215,
+    "hex": "#A8DADC",
+    "rgb": [
+      168,
+      218,
+      220
+    ],
+    "zh": "粉雾冰蓝",
+    "en": "Powder Blue",
+    "category": "blue",
+    "hue": 182.3,
+    "lightness": 76.1,
+    "saturation": 42.6
+  },
+  {
+    "index": 215,
+    "wplaceId": 216,
+    "hex": "#5C6BC0",
+    "rgb": [
+      92,
+      107,
+      192
+    ],
+    "zh": "风信子靛",
+    "en": "Hyacinth",
+    "category": "blue",
+    "hue": 231.0,
+    "lightness": 55.7,
+    "saturation": 44.2
+  },
+  {
+    "index": 216,
+    "wplaceId": 217,
+    "hex": "#3949AB",
+    "rgb": [
+      57,
+      73,
+      171
+    ],
+    "zh": "群青靛",
+    "en": "Celtic Indigo",
+    "category": "blue",
+    "hue": 231.6,
+    "lightness": 44.7,
+    "saturation": 50.0
+  },
+  {
+    "index": 217,
+    "wplaceId": 218,
+    "hex": "#283593",
+    "rgb": [
+      40,
+      53,
+      147
+    ],
+    "zh": "暮色深靛",
+    "en": "Twilight Indigo",
+    "category": "blue",
+    "hue": 232.7,
+    "lightness": 36.7,
+    "saturation": 57.2
+  },
+  {
+    "index": 218,
+    "wplaceId": 219,
+    "hex": "#1A237E",
+    "rgb": [
+      26,
+      35,
+      126
+    ],
+    "zh": "星空暗靛",
+    "en": "Cosmic Indigo",
+    "category": "blue",
+    "hue": 234.6,
+    "lightness": 29.8,
+    "saturation": 65.8
+  },
+  {
+    "index": 219,
+    "wplaceId": 220,
+    "hex": "#748CAB",
+    "rgb": [
+      116,
+      140,
+      171
+    ],
+    "zh": "牛仔雾蓝",
+    "en": "Denim Mist",
+    "category": "blue",
+    "hue": 213.8,
+    "lightness": 56.3,
+    "saturation": 24.7
+  },
+  {
+    "index": 220,
+    "wplaceId": 221,
+    "hex": "#3E5C76",
+    "rgb": [
+      62,
+      92,
+      118
+    ],
+    "zh": "风暴海蓝",
+    "en": "Storm Blue",
+    "category": "blue",
+    "hue": 207.9,
+    "lightness": 35.3,
+    "saturation": 31.1
+  },
+  {
+    "index": 221,
+    "wplaceId": 222,
+    "hex": "#0D1B2A",
+    "rgb": [
+      13,
+      27,
+      42
+    ],
+    "zh": "深渊蓝黑",
+    "en": "Abyss Navy",
+    "category": "blue",
+    "hue": 211.0,
+    "lightness": 10.8,
+    "saturation": 52.7
+  },
+  {
+    "index": 222,
+    "wplaceId": 223,
+    "hex": "#F3E5F5",
+    "rgb": [
+      243,
+      229,
+      245
+    ],
+    "zh": "丁香雾白",
+    "en": "Lilac Mist",
+    "category": "purple",
+    "hue": 292.5,
+    "lightness": 92.9,
+    "saturation": 44.4
+  },
+  {
+    "index": 223,
+    "wplaceId": 224,
+    "hex": "#E1BEE7",
+    "rgb": [
+      225,
+      190,
+      231
+    ],
+    "zh": "浅丁香紫",
+    "en": "Thistle",
+    "category": "purple",
+    "hue": 291.2,
+    "lightness": 82.5,
+    "saturation": 46.1
+  },
+  {
+    "index": 224,
+    "wplaceId": 225,
+    "hex": "#CE93D8",
+    "rgb": [
+      206,
+      147,
+      216
+    ],
+    "zh": "紫藤花",
+    "en": "Wisteria",
+    "category": "purple",
+    "hue": 291.3,
+    "lightness": 71.2,
+    "saturation": 46.9
+  },
+  {
+    "index": 225,
+    "wplaceId": 226,
+    "hex": "#BA68C8",
+    "rgb": [
+      186,
+      104,
+      200
+    ],
+    "zh": "紫罗兰",
+    "en": "Amethyst",
+    "category": "purple",
+    "hue": 291.2,
+    "lightness": 59.6,
+    "saturation": 46.6
+  },
+  {
+    "index": 226,
+    "wplaceId": 227,
+    "hex": "#AB47BC",
+    "rgb": [
+      171,
+      71,
+      188
+    ],
+    "zh": "木槿紫",
+    "en": "Heliotrope",
+    "category": "purple",
+    "hue": 291.3,
+    "lightness": 50.8,
+    "saturation": 46.6
+  },
+  {
+    "index": 227,
+    "wplaceId": 228,
+    "hex": "#8E24AA",
+    "rgb": [
+      142,
+      36,
+      170
+    ],
+    "zh": "拜占庭紫",
+    "en": "Byzantine",
+    "category": "purple",
+    "hue": 287.5,
+    "lightness": 40.4,
+    "saturation": 65.0
+  },
+  {
+    "index": 228,
+    "wplaceId": 229,
+    "hex": "#6A1B9A",
+    "rgb": [
+      106,
+      27,
+      154
+    ],
+    "zh": "帝国深紫",
+    "en": "Eminence",
+    "category": "purple",
+    "hue": 277.3,
+    "lightness": 35.5,
+    "saturation": 70.2
+  },
+  {
+    "index": 229,
+    "wplaceId": 230,
+    "hex": "#4A148C",
+    "rgb": [
+      74,
+      20,
+      140
+    ],
+    "zh": "暗夜巫紫",
+    "en": "Mardi Gras",
+    "category": "purple",
+    "hue": 267.0,
+    "lightness": 31.4,
+    "saturation": 75.0
+  },
+  {
+    "index": 230,
+    "wplaceId": 231,
+    "hex": "#28064F",
+    "rgb": [
+      40,
+      6,
+      79
+    ],
+    "zh": "虚空暗紫",
+    "en": "Void Violet",
+    "category": "purple",
+    "hue": 267.9,
+    "lightness": 16.7,
+    "saturation": 85.9
+  },
+  {
+    "index": 231,
+    "wplaceId": 232,
+    "hex": "#B388FF",
+    "rgb": [
+      179,
+      136,
+      255
+    ],
+    "zh": "星云亮紫",
+    "en": "Mauve Glow",
+    "category": "purple",
+    "hue": 261.7,
+    "lightness": 76.7,
+    "saturation": 100.0
+  },
+  {
+    "index": 232,
+    "wplaceId": 233,
+    "hex": "#7C4DFF",
+    "rgb": [
+      124,
+      77,
+      255
+    ],
+    "zh": "电光紫",
+    "en": "Electric Violet",
+    "category": "purple",
+    "hue": 255.8,
+    "lightness": 65.1,
+    "saturation": 100.0
+  },
+  {
+    "index": 233,
+    "wplaceId": 234,
+    "hex": "#651FFF",
+    "rgb": [
+      101,
+      31,
+      255
+    ],
+    "zh": "紫外光",
+    "en": "Ultraviolet",
+    "category": "purple",
+    "hue": 258.8,
+    "lightness": 56.1,
+    "saturation": 100.0
+  },
+  {
+    "index": 234,
+    "wplaceId": 235,
+    "hex": "#311B92",
+    "rgb": [
+      49,
+      27,
+      146
+    ],
+    "zh": "深渊靛紫",
+    "en": "Deep Indigo",
+    "category": "purple",
+    "hue": 251.1,
+    "lightness": 33.9,
+    "saturation": 68.8
+  },
+  {
+    "index": 235,
+    "wplaceId": 236,
+    "hex": "#FF70A6",
+    "rgb": [
+      255,
+      112,
+      166
+    ],
+    "zh": "霓虹粉紫",
+    "en": "Tickle Pink",
+    "category": "purple",
+    "hue": 337.3,
+    "lightness": 72.0,
+    "saturation": 100.0
+  },
+  {
+    "index": 236,
+    "wplaceId": 237,
+    "hex": "#FF007F",
+    "rgb": [
+      255,
+      0,
+      127
+    ],
+    "zh": "赛博洋红",
+    "en": "Bright Rose",
+    "category": "purple",
+    "hue": 330.1,
+    "lightness": 50.0,
+    "saturation": 100.0
+  },
+  {
+    "index": 237,
+    "wplaceId": 238,
+    "hex": "#F72585",
+    "rgb": [
+      247,
+      37,
+      133
+    ],
+    "zh": "激光品红",
+    "en": "Neon Magenta",
+    "category": "purple",
+    "hue": 332.6,
+    "lightness": 55.7,
+    "saturation": 92.9
+  },
+  {
+    "index": 238,
+    "wplaceId": 239,
+    "hex": "#B5179E",
+    "rgb": [
+      181,
+      23,
+      158
+    ],
+    "zh": "桑葚品红",
+    "en": "Fandango",
+    "category": "purple",
+    "hue": 308.7,
+    "lightness": 40.0,
+    "saturation": 77.5
+  },
+  {
+    "index": 239,
+    "wplaceId": 240,
+    "hex": "#7209B7",
+    "rgb": [
+      114,
+      9,
+      183
+    ],
+    "zh": "霓虹暗紫",
+    "en": "Grape",
+    "category": "purple",
+    "hue": 276.2,
+    "lightness": 37.6,
+    "saturation": 90.6
+  },
+  {
+    "index": 240,
+    "wplaceId": 241,
+    "hex": "#480CA8",
+    "rgb": [
+      72,
+      12,
+      168
+    ],
+    "zh": "暗影电紫",
+    "en": "Dark Violet",
+    "category": "purple",
+    "hue": 263.1,
+    "lightness": 35.3,
+    "saturation": 86.7
+  },
+  {
+    "index": 241,
+    "wplaceId": 242,
+    "hex": "#3C096C",
+    "rgb": [
+      60,
+      9,
+      108
+    ],
+    "zh": "波斯暗紫",
+    "en": "Persian Night",
+    "category": "purple",
+    "hue": 270.9,
+    "lightness": 22.9,
+    "saturation": 84.6
+  },
+  {
+    "index": 242,
+    "wplaceId": 243,
+    "hex": "#F5EBE0",
+    "rgb": [
+      245,
+      235,
+      224
+    ],
+    "zh": "亚麻白沙",
+    "en": "Linen Sand",
+    "category": "earth",
+    "hue": 31.4,
+    "lightness": 92.0,
+    "saturation": 51.2
+  },
+  {
+    "index": 243,
+    "wplaceId": 244,
+    "hex": "#E3D5CA",
+    "rgb": [
+      227,
+      213,
+      202
+    ],
+    "zh": "石灰华",
+    "en": "Travertine",
+    "category": "earth",
+    "hue": 26.4,
+    "lightness": 84.1,
+    "saturation": 30.9
+  },
+  {
+    "index": 244,
+    "wplaceId": 245,
+    "hex": "#D5BDAF",
+    "rgb": [
+      213,
+      189,
+      175
+    ],
+    "zh": "浅驼色",
+    "en": "Desert Khaki",
+    "category": "earth",
+    "hue": 22.1,
+    "lightness": 76.1,
+    "saturation": 31.1
+  },
+  {
+    "index": 245,
+    "wplaceId": 246,
+    "hex": "#C6AC8F",
+    "rgb": [
+      198,
+      172,
+      143
+    ],
+    "zh": "卡其砂岩",
+    "en": "Sandstone",
+    "category": "earth",
+    "hue": 31.6,
+    "lightness": 66.9,
+    "saturation": 32.5
+  },
+  {
+    "index": 246,
+    "wplaceId": 247,
+    "hex": "#9C6644",
+    "rgb": [
+      156,
+      102,
+      68
+    ],
+    "zh": "马鞍皮革",
+    "en": "Saddle Leather",
+    "category": "earth",
+    "hue": 23.2,
+    "lightness": 43.9,
+    "saturation": 39.3
+  },
+  {
+    "index": 247,
+    "wplaceId": 248,
+    "hex": "#7F5539",
+    "rgb": [
+      127,
+      85,
+      57
+    ],
+    "zh": "雪松木",
+    "en": "Cedar Wood",
+    "category": "earth",
+    "hue": 24.0,
+    "lightness": 36.1,
+    "saturation": 38.0
+  },
+  {
+    "index": 248,
+    "wplaceId": 249,
+    "hex": "#582F0E",
+    "rgb": [
+      88,
+      47,
+      14
+    ],
+    "zh": "红木棕",
+    "en": "Russet Wood",
+    "category": "earth",
+    "hue": 26.8,
+    "lightness": 20.0,
+    "saturation": 72.5
+  },
+  {
+    "index": 249,
+    "wplaceId": 250,
+    "hex": "#3D1E05",
+    "rgb": [
+      61,
+      30,
+      5
+    ],
+    "zh": "树皮暗棕",
+    "en": "Bark Shadow",
+    "category": "earth",
+    "hue": 26.8,
+    "lightness": 12.9,
+    "saturation": 84.8
+  },
+  {
+    "index": 250,
+    "wplaceId": 251,
+    "hex": "#24140E",
+    "rgb": [
+      36,
+      20,
+      14
+    ],
+    "zh": "焦木黑棕",
+    "en": "Charred Oak",
+    "category": "earth",
+    "hue": 16.4,
+    "lightness": 9.8,
+    "saturation": 44.0
+  },
+  {
+    "index": 251,
+    "wplaceId": 252,
+    "hex": "#E5E7EB",
+    "rgb": [
+      229,
+      231,
+      235
+    ],
+    "zh": "亮铬银",
+    "en": "Chrome Silver",
+    "category": "earth",
+    "hue": 220.0,
+    "lightness": 91.0,
+    "saturation": 13.0
+  },
+  {
+    "index": 252,
+    "wplaceId": 253,
+    "hex": "#9CA3AF",
+    "rgb": [
+      156,
+      163,
+      175
+    ],
+    "zh": "拉丝铝灰",
+    "en": "Brushed Steel",
+    "category": "earth",
+    "hue": 217.9,
+    "lightness": 64.9,
+    "saturation": 10.6
+  },
+  {
+    "index": 253,
+    "wplaceId": 254,
+    "hex": "#6B7280",
+    "rgb": [
+      107,
+      114,
+      128
+    ],
+    "zh": "铸铁灰",
+    "en": "Cast Iron",
+    "category": "earth",
+    "hue": 220.0,
+    "lightness": 46.1,
+    "saturation": 8.9
+  },
+  {
+    "index": 254,
+    "wplaceId": 255,
+    "hex": "#D4AF37",
+    "rgb": [
+      212,
+      175,
+      55
+    ],
+    "zh": "纯金箔",
+    "en": "Metallic Gold",
+    "category": "earth",
+    "hue": 45.9,
+    "lightness": 52.4,
+    "saturation": 64.6
+  },
+  {
+    "index": 255,
+    "wplaceId": 256,
+    "hex": "#CD7F32",
+    "rgb": [
+      205,
+      127,
+      50
+    ],
+    "zh": "古青铜",
+    "en": "Metallic Bronze",
+    "category": "earth",
+    "hue": 29.8,
+    "lightness": 50.0,
+    "saturation": 60.8
+  }
+]

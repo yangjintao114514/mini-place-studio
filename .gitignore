@@ -1,0 +1,11 @@
+node_modules/
+*.zip
+*.bak*
+*.tmp
+.env
+.env.*
+server/canvas.bin
+server/meta.json
+server/history.jsonl
+.DS_Store
+Thumbs.db

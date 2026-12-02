@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-autobot-builtin="true">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <title>Mini Place · 群友像素画室</title>
+  <link rel="icon" type="image/png" href="./autobot/icons/icon32.png">
+  <style>
+    :root {
+      --bg-void: #080a0f;
+      --surface: rgba(13, 17, 26, 0.91);
+      --surface-elevated: rgba(22, 27, 40, 0.92);
+      --surface-hover: rgba(32, 39, 56, 0.92);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #8b9bb4;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-glow: rgba(99, 102, 241, 0.35);
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+      --ok: #10b981;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+
+      /* High-contrast dual-halo vector cursors — 100% visible on pure #FFFFFF white AND #000000 black */
+      --cursor-reticle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='6.5' stroke='%23070a12' stroke-width='3.4'/%3E%3Cpath d='M16 3v6M16 23v6M3 16h6M23 16h6' stroke='%23070a12' stroke-width='3.6'/%3E%3Ccircle cx='16' cy='16' r='6.5' stroke='%23ffffff' stroke-width='1.5'/%3E%3Cpath d='M16 3v6M16 23v6M3 16h6M23 16h6' stroke='%23ffffff' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='1.7' fill='%236366f1' stroke='%23070a12' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E") 16 16, crosshair;
+      --cursor-fast: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='7.5' stroke='%23070a12' stroke-width='3.4'/%3E%3Cpath d='M16 2.5v5.5M16 24v5.5M2.5 16H8M24 16h5.5' stroke='%23070a12' stroke-width='3.6'/%3E%3Ccircle cx='16' cy='16' r='7.5' stroke='%23fbbf24' stroke-width='1.7'/%3E%3Cpath d='M16 2.5v5.5M16 24v5.5M2.5 16H8M24 16h5.5' stroke='%23ffffff' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23fbbf24' stroke='%23070a12' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E") 16 16, crosshair;
+      --cursor-pipette: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 28l4.5-1.2 13.8-13.8a2.8 2.8 0 0 0-4-4L4.5 22.8 4 28z' fill='%23ffffff' stroke='%23070a12' stroke-width='2.8'/%3E%3Cpath d='M15.5 11.5l5 5' stroke='%23070a12' stroke-width='2.6'/%3E%3Ccircle cx='4' cy='28' r='2.2' fill='%2338bdf8' stroke='%23070a12' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E") 4 28, crosshair;
+      --cursor-grabbing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M9 12V8.5a1.5 1.5 0 0 1 3 0V11h1V7.5a1.5 1.5 0 0 1 3 0V11h1V8.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.2-3l-1.9-3.3a1.5 1.5 0 0 1 2.5-1.6L9 15v-3z' fill='%23ffffff' stroke='%23070a12' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") 14 14, grabbing;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-void);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #viewport {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: var(--cursor-reticle);
+    }
+    #viewport.dragging { cursor: var(--cursor-grabbing); }
+    #viewport.eyedropper { cursor: var(--cursor-pipette); }
+    #viewport.fast-paint { cursor: var(--cursor-fast); }
+
+    .svg-ico {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= 顶部流式工作室状态栏 ================= */
+    .top-bar {
+      position: fixed;
+      top: calc(12px + var(--safe-top));
+      left: calc(12px + var(--safe-left));
+      right: calc(12px + var(--safe-right));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+      min-width: 0;
+    }
+
+    .glass-pill {
+      height: 36px;
+      background: var(--surface);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), var(--specular);
+      border-radius: 999px;
+      padding: 0 13px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    button.glass-pill {
+      cursor: pointer;
+      outline: none;
+    }
+    button.glass-pill:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+    button.glass-pill:active {
+      transform: scale(0.97);
+    }
+    button.glass-pill.active {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.95) 0%, rgba(67, 56, 202, 0.95) 100%);
+      border-color: rgba(165, 180, 252, 0.78);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(67, 56, 202, 0.42), var(--specular);
+    }
+
+    .brand-chip {
+      padding-left: 11px;
+      gap: 8px;
+    }
+    .brand-mark {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: conic-gradient(from 180deg at 50% 50%, #6366f1 0deg, #38bdf8 120deg, #10b981 240deg, #f43f5e 360deg);
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.45);
+      flex-shrink: 0;
+    }
+    .brand-divider {
+      width: 1px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--danger);
+      flex-shrink: 0;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .dot.ok {
+      background: var(--ok);
+      box-shadow: 0 0 9px var(--ok);
+    }
+
+    .coord-readout {
+      letter-spacing: -0.01em;
+      color: #e2e8f0;
+    }
+    .hover-coord-tag {
+      color: var(--muted);
+      font-size: 11.5px;
+      padding-left: 6px;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nick-text {
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ================= 选中像素探针浮条 ================= */
+    .inspector {
+      position: fixed;
+      top: calc(56px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      background: var(--surface-elevated);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 5px 13px 5px 9px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 28;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), var(--specular);
+      max-width: calc(100vw - 24px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .inspector.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    .swatch-mini {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .insp-sep {
+      color: rgba(255, 255, 255, 0.22);
+    }
+    .insp-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .insp-close:hover { color: #fff; }
+
+    /* ================= 右上实时交互式小地图 ================= */
+    .minimap-card {
+      position: fixed;
+      top: calc(58px + var(--safe-top));
+      right: calc(12px + var(--safe-right));
+      width: 136px;
+      height: 136px;
+      padding: 6px;
+      background: var(--surface);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), var(--specular);
+      z-index: 26;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .minimap-card.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px) scale(0.95);
+    }
+    #minimapCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 9px;
+      display: block;
+      cursor: crosshair;
+      background: #111520;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+    .minimap-badge {
+      position: absolute;
+      left: 11px;
+      bottom: 10px;
+      font-size: 9.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(8, 10, 15, 0.72);
+      color: #cbd5e1;
+      pointer-events: none;
+    }
+
+    /* ================= 右侧一体化工具轨 ================= */
+    .side-tools {
+      position: fixed;
+      right: calc(12px + var(--safe-right));
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 6px;
+      background: var(--surface);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), var(--specular);
+      z-index: 26;
+    }
+    .tool-sep {
+      height: 1px;
+      margin: 1px 6px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .icon-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+    }
+    .icon-btn:active {
+      transform: scale(0.93);
+    }
+    .icon-btn.active {
+      background: rgba(99, 102, 241, 0.24);
+      border-color: rgba(129, 140, 248, 0.55);
+      color: #e0e7ff;
+    }
+    #wplace-autobot-btn {
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(52, 211, 153, 0.32);
+    }
+    #wplace-autobot-btn:hover {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: rgba(52, 211, 153, 0.7);
+      color: #6ee7b7;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.32);
+    }
+
+    /* Desktop hover tooltip on tool rail */
+    @media (hover: hover) and (pointer: fine) {
+      .icon-btn[data-tip]::after {
+        content: attr(data-tip);
+        position: absolute;
+        right: calc(100% + 10px);
+        top: 50%;
+        transform: translateY(-50%) translateX(4px);
+        background: rgba(12, 15, 24, 0.96);
+        border: 1px solid var(--border-strong);
+        color: #f1f5f9;
+        font-size: 11.5px;
+        padding: 4px 9px;
+        border-radius: 7px;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.14s ease, transform 0.14s ease;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      }
+      .icon-btn[data-tip]:hover::after {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+      }
+    }
+
+    /* ================= 底部 256 色专业调色坞 ================= */
+    .bottom-dock {
+      position: fixed;
+      bottom: calc(12px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(820px, calc(100vw - 24px));
+      background: var(--surface);
+      backdrop-filter: blur(24px) saturate(175%);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), var(--specular);
+      z-index: 32;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.2s ease, padding 0.18s ease;
+    }
+    .bottom-dock.dock-minimized .palette-toolbar,
+    .bottom-dock.dock-minimized .palette-tabs,
+    .bottom-dock.dock-minimized .palette-wrap {
+      display: none !important;
+    }
+
+    .dock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .selected-preview {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .color-box-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .current-color-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: transform 0.12s ease;
+    }
+    .color-box-wrap:hover .current-color-box {
+      transform: scale(1.06);
+    }
+    .color-picker-badge {
+      position: absolute;
+      right: -3px;
+      bottom: -3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    #smartColorInput {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .meta-stack {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .color-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    #selStatus {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .color-badge {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 1.5px 7px;
+      font-size: 11.5px;
+      color: #e2e8f0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.14s;
+    }
+    .color-badge:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+    #paletteMeta {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-sm {
+      height: 34px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 9px;
+      padding: 0 11px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+    .btn-sm:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: var(--border-strong);
+    }
+    .btn-sm:active { transform: scale(0.96); }
+    .btn-sm.active {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.58);
+      color: #fde68a;
+    }
+    .btn-icon-only {
+      width: 34px;
+      padding: 0;
+    }
+
+    /* 落笔主按钮（自带平滑冷却进度条底纹） */
+    .place-btn {
+      position: relative;
+      overflow: hidden;
+      height: 36px;
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      border: 1px solid rgba(165, 180, 252, 0.35);
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 0 16px;
+      font-size: 13px;
+      cursor: pointer;
+      min-width: 116px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+      transition: transform 0.1s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .place-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.55);
+    }
+    .place-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .place-btn:disabled {
+      background: rgba(30, 41, 59, 0.72);
+      border-color: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .place-btn .cd-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: var(--cd-pct, 0%);
+      background: rgba(99, 102, 241, 0.28);
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+    .place-btn .btn-label {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 最近使用 + 搜索栏 */
+    .palette-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .recent-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      flex: 1;
+      min-width: 0;
+      padding: 2px 1px;
+      scrollbar-width: none;
+    }
+    .recent-strip::-webkit-scrollbar { display: none; }
+    .recent-label {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      margin-right: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .swatch-recent {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      flex-shrink: 0;
+      cursor: pointer;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.28);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .swatch-recent:hover {
+      transform: scale(1.12);
+      border-color: #ffffff;
+    }
+    .swatch-recent.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px var(--accent), inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+    }
+    .swatch-hotkey {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      background: rgba(10, 14, 23, 0.9);
+      color: #cbd5e1;
+      font-size: 8.5px;
+      line-height: 1;
+      padding: 1px 2.5px;
+      border-radius: 3px;
+      pointer-events: none;
+      font-family: ui-monospace, monospace;
+    }
+
+    .palette-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .palette-search-ico {
+      position: absolute;
+      left: 9px;
+      width: 13px;
+      height: 13px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .palette-search {
+      height: 28px;
+      background: rgba(8, 11, 18, 0.72);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 0 24px 0 27px;
+      font-size: 12px;
+      width: 168px;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+      transition: border-color 0.15s ease, width 0.18s ease, background 0.15s ease;
+    }
+    .palette-search:focus {
+      border-color: var(--accent);
+      background: rgba(8, 11, 18, 0.92);
+      width: 196px;
+    }
+    .search-clear-btn {
+      position: absolute;
+      right: 5px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      padding: 2px 4px;
+      display: none;
+    }
+    .search-clear-btn.show { display: block; }
+
+    /* 颜色分类标签栏（纯几何色点，零低幼 Emoji） */
+    .palette-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      padding: 1px 0 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .palette-tabs::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      height: 26px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 0 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+    .cat-tab:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    .cat-tab.active {
+      background: rgba(99, 102, 241, 0.24);
+      border-color: rgba(129, 140, 248, 0.65);
+      color: #ffffff;
+    }
+    .cat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+    .cat-count {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .cat-tab.active .cat-count { color: #c7d2fe; }
+
+    /* 色块条 / 展开网格 */
+    .palette-wrap {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 3px 2px 6px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+      -webkit-overflow-scrolling: touch;
+    }
+    .palette-wrap::-webkit-scrollbar { height: 5px; width: 5px; }
+    .palette-wrap::-webkit-scrollbar-track { background: transparent; }
+    .palette-wrap::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 99px; }
+    .palette-wrap::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+    .palette-wrap.expanded {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
+      gap: 6px;
+      max-height: min(34vh, 256px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 4px 3px;
+    }
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      cursor: pointer;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.26);
+      transition: transform 0.11s ease, border-color 0.11s ease, box-shadow 0.11s ease;
+      position: relative;
+    }
+    .palette-wrap.expanded .swatch {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      height: auto;
+    }
+    .swatch:hover {
+      transform: scale(1.13);
+      z-index: 2;
+      border-color: #ffffff;
+    }
+    .swatch.active {
+      border-color: #ffffff;
+      transform: scale(1.14);
+      z-index: 3;
+      box-shadow: 0 0 0 2.5px var(--accent), 0 4px 12px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ================= 通用模态框 ================= */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 12, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+    .modal-mask.show { display: flex; }
+    .modal {
+      width: min(390px, 100%);
+      background: #131824;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), var(--specular);
+    }
+    .modal h3 {
+      margin: 0 0 14px;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input[type="text"],
+    .field input[type="number"],
+    .field input[type="file"] {
+      width: 100%;
+      background: #0a0e17;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 16px; /* >=16px prevents iOS Safari forced zoom */
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .field input:focus { border-color: var(--accent); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+    .kbd-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .kbd-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .kbd-tag {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      color: #f8fafc;
+    }
+
+    /* ================= Toast 轻提示 ================= */
+    .toast {
+      position: fixed;
+      top: calc(96px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: rgba(14, 18, 28, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      color: #f8fafc;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      max-width: calc(100vw - 32px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 70;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= 启动加载页 ================= */
+    #loading {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, #131929 0%, #080a0f 70%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 2.5px solid rgba(255, 255, 255, 0.12);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ================= 移动端深度人体工学适配 (<= 768px) ================= */
+    @media (max-width: 768px) {
+      .top-bar {
+        top: calc(8px + var(--safe-top));
+        left: calc(8px + var(--safe-left));
+        right: calc(8px + var(--safe-right));
+        gap: 5px;
+      }
+      .pill-group { gap: 5px; flex-shrink: 1; }
+      .glass-pill {
+        height: 32px;
+        padding: 0 9px;
+        font-size: 11.5px;
+        gap: 5px;
+      }
+      .brand-mark,
+      .brand-title,
+      .brand-divider,
+      .hover-coord-tag,
+      .btn-text-desktop,
+      #helpBtn {
+        display: none !important;
+      }
+      #minimapToggleBtn, #shareBtn {
+        width: 32px;
+        padding: 0;
+        justify-content: center;
+      }
+      .nick-text { max-width: 54px; }
+
+      .inspector {
+        top: calc(47px + var(--safe-top));
+        font-size: 11.5px;
+        padding: 4px 10px 4px 8px;
+      }
+
+      /* 小地图在手机端浮于左上/右上不挡工具条 */
+      .minimap-card {
+        top: calc(48px + var(--safe-top));
+        right: calc(56px + var(--safe-right));
+        width: 108px;
+        height: 108px;
+        padding: 5px;
+      }
+
+      /* 右侧工具轨精简上移，绝不与底部色盘冲突 */
+      .side-tools {
+        top: calc(50px + var(--safe-top));
+        right: calc(8px + var(--safe-right));
+        transform: none;
+        padding: 4px;
+        gap: 4px;
+        border-radius: 13px;
+      }
+      .icon-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+      }
+      /* 触屏双指缩放足够顺滑，隐藏冗余加减号留出纯净画布视野 */
+      #zoomInBtn, #zoomOutBtn, #zoomSep {
+        display: none !important;
+      }
+
+      /* 底部单手拇指抽屉坞 */
+      .bottom-dock {
+        bottom: 0;
+        left: 0;
+        right: 0;
+        transform: none;
+        width: 100%;
+        border-radius: 18px 18px 0 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        padding: 9px 10px calc(9px + var(--safe-bottom));
+        gap: 7px;
+      }
+      .dock-header {
+        gap: 6px;
+      }
+      .selected-preview {
+        gap: 8px;
+      }
+      .current-color-box {
+        width: 32px;
+        height: 32px;
+      }
+      .color-meta-line {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 1px;
+      }
+      .color-badge {
+        padding: 0;
+        border: none;
+        background: none;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text);
+        max-width: 100%;
+      }
+      #selStatus {
+        font-size: 10.5px;
+        font-weight: 500;
+        color: var(--muted);
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #paletteMeta {
+        display: none;
+      }
+      .dock-actions {
+        gap: 5px;
+      }
+      .btn-sm {
+        height: 33px;
+        padding: 0 8px;
+        font-size: 11.5px;
+      }
+      .btn-icon-only {
+        width: 30px;
+        padding: 0;
+      }
+      .place-btn {
+        height: 34px;
+        min-width: 82px;
+        padding: 0 11px;
+        font-size: 12px;
+      }
+
+      /* 默认折叠最近与搜索栏（展开网格时再显示），让默认态只占约 20% 屏幕高度 */
+      .bottom-dock:not(.sheet-open) .palette-toolbar {
+        display: none;
+      }
+      .palette-toolbar {
+        gap: 6px;
+      }
+      .palette-search {
+        font-size: 16px; /* 防 iOS 点击输入框自动放大页面 */
+        height: 32px;
+        width: 138px;
+      }
+      .palette-search:focus {
+        width: 158px;
+      }
+
+      .cat-tab {
+        height: 28px;
+        padding: 0 10px;
+        font-size: 11.5px;
+      }
+      .swatch {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+      }
+      .palette-wrap.expanded {
+        grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+        max-height: min(40dvh, 280px);
+        gap: 7px;
+      }
+
+      /* 内置 AutoBOT 面板移动端自适应防溢出 */
+      #wplace-image-bot-container,
+      #wplace-settings-container,
+      #wplace-stats-container {
+        max-width: calc(100vw - 16px) !important;
+        max-height: 76dvh !important;
+      }
+      .script-manager-container,
+      .resize-container {
+        width: calc(100vw - 14px) !important;
+        max-width: calc(100vw - 14px) !important;
+        max-height: 86dvh !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <div class="spinner"></div>
+    <div id="loadingText">正在连接像素画室...</div>
+  </div>
+
+  <canvas id="viewport"></canvas>
+
+  <!-- 顶部工作室状态栏 -->
+  <div class="top-bar">
+    <div class="pill-group">
+      <div class="glass-pill brand-chip" title="Mini Place 实时连接状态">
+        <span class="brand-mark"></span>
+        <span class="brand-title" style="font-weight:600;letter-spacing:-0.01em;">Mini Place</span>
+        <span class="brand-divider"></span>
+        <span class="dot" id="connDot"></span>
+        <span id="onlineText">连接中</span>
+      </div>
+      <button class="glass-pill mono" id="coordBtn" title="点击输入坐标精准跳转">
+        <svg class="svg-ico" style="width:14px;height:14px;color:var(--cyan);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+        <span class="coord-readout" id="coordText">(500, 500) · 100%</span>
+        <span class="hover-coord-tag" id="hoverCoordTag">光标 --, --</span>
+      </button>
+    </div>
+
+    <div class="pill-group">
+      <button class="glass-pill active" id="minimapToggleBtn" title="开关右上角小地图 (快捷键 M)">
+        <svg class="svg-ico" style="width:15px;height:15px;" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+        <span class="btn-text-desktop">小地图</span>
+      </button>
+      <button class="glass-pill" id="nickBtn" title="点击修改署名昵称">
+        <svg class="svg-ico" style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+        <span class="nick-text" id="nickLabel">群友</span>
+      </button>
+      <button class="glass-pill" id="shareBtn" title="复制当前视野坐标链接">
+        <svg class="svg-ico" style="width:15px;height:15px;" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+        <span class="btn-text-desktop">分享</span>
+      </button>
+      <button class="glass-pill" id="helpBtn" title="操作指南与快捷键 (?)">
+        <svg class="svg-ico" style="width:15px;height:15px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="16.8" r="0.6" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 像素作者信息探针（点击色块可直接吸取该像素颜色） -->
+  <div class="inspector" id="inspector">
+    <span class="swatch-mini" id="inspColor" title="点击吸取该像素颜色"></span>
+    <span class="mono" id="inspCoord">(0, 0)</span>
+    <span class="insp-sep">·</span>
+    <span id="inspAuthor">查询中...</span>
+    <button class="insp-close" id="inspCloseBtn" title="关闭">×</button>
+  </div>
+
+  <!-- 实时交互小地图 -->
+  <div class="minimap-card" id="minimapCard">
+    <canvas id="minimapCanvas" width="160" height="160"></canvas>
+    <span class="minimap-badge mono" id="minimapBadge">1000×1000</span>
+  </div>
+
+  <!-- 右侧快捷工具轨（保留 .side-tools 与全部原有按钮 ID，100% 兼容内置及扩展版 AutoBOT） -->
+  <div class="side-tools">
+    <button class="icon-btn" id="zoomInBtn" data-tip="放大画布 (+)">
+      <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+    </button>
+    <button class="icon-btn" id="zoomOutBtn" data-tip="缩小画布 (-)">
+      <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+    </button>
+    <button class="icon-btn" id="fitViewBtn" data-tip="适应全图视野 (F)">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+    </button>
+    <div class="tool-sep" id="zoomSep"></div>
+    <button class="icon-btn" id="eyedropperBtn" data-tip="吸管取色 (E / 右键直接吸色)">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
+    </button>
+    <button class="icon-btn active" id="gridToggleBtn" data-tip="像素网格线开关 (G)">
+      <svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+    </button>
+    <button class="icon-btn" id="overlayBtn" data-tip="本地半透明临摹参考底图">
+      <svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+    </button>
+    <button class="icon-btn" id="exportBtn" data-tip="导出高清完整画布 PNG">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    </button>
+    <div class="tool-sep"></div>
+    <button class="icon-btn" id="wplace-autobot-btn" data-tip="内置 WPlace AutoBOT (自动画图 / 提取 / 守护)">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:19px;height:19px;">
+        <path d="M12,2A2,2 0 0,1 14,4C14,4.74 13.6,5.39 13,5.73V7H14A7,7 0 0,1 21,14H22A1,1 0 0,1 23,15V18A1,1 0 0,1 22,19H21V20A2,2 0 0,1 19,22H5A2,2 0 0,1 3,20V19H2A1,1 0 0,1 1,18V15A1,1 0 0,1 2,14H3A7,7 0 0,1 10,7H11V5.73C10.4,5.39 10,4.74 10,4A2,2 0 0,1 12,2M6,10A2,2 0 0,1 8,12A2,2 0 0,1 6,14A2,2 0 0,1 4,12A2,2 0 0,1 6,10M18,10A2,2 0 0,1 20,12A2,2 0 0,1 18,14A2,2 0 0,1 16,12A2,2 0 0,1 18,10M8,17.5H16V16H8V17.5Z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- 底部 256 色人体工学调色坞 -->
+  <div class="bottom-dock" id="bottomDock">
+    <div class="dock-header">
+      <div class="selected-preview">
+        <div class="color-box-wrap" title="点击自由取色，自动匹配 256 色盘最接近色号">
+          <div class="current-color-box" id="curColorBox"></div>
+          <span class="color-picker-badge">
+            <svg viewBox="0 0 24 24" style="width:8px;height:8px;stroke:#fff;stroke-width:2.4;fill:none;"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+          <input type="color" id="smartColorInput" value="#ffffff">
+        </div>
+        <div class="meta-stack">
+          <div class="color-meta-line">
+            <span id="selStatus">点选画布像素</span>
+            <span class="color-badge mono" id="curColorLabel" title="点击复制颜色 HEX">#0 纯白 #FFFFFF</span>
+          </div>
+          <div id="paletteMeta">1000×1000 · 256色 · 1秒冷却 · 右键吸色 · 按住 Shift 拖拽连画</div>
+        </div>
+      </div>
+
+      <div class="dock-actions">
+        <button class="btn-sm" id="paintModeBtn" title="切换落笔模式 (快捷键 Q)：确认落笔防误触 / 即点连画">
+          <span id="paintModeText">确认</span>
+        </button>
+        <button class="btn-sm" id="expandPaletteBtn" title="展开/收起多行色盘网格">展开色盘</button>
+        <button class="btn-sm btn-icon-only" id="collapseDockBtn" title="最小化/恢复底部调色坞">
+          <svg class="svg-ico" id="collapseDockIco" style="width:15px;height:15px;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <button class="place-btn" id="placeBtn" disabled>
+          <span class="cd-fill" id="placeCdFill"></span>
+          <span class="btn-label" id="placeBtnLabel">先选像素</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 最近使用（数字键 1~9, 0 秒切） + 实时搜索 -->
+    <div class="palette-toolbar">
+      <div class="recent-strip" id="recentStrip"></div>
+      <div class="palette-search-wrap">
+        <svg class="palette-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="palette-search" id="paletteSearch" placeholder="搜色名 / #HEX / 序号">
+        <button class="search-clear-btn" id="searchClearBtn" title="清空搜索">×</button>
+      </div>
+    </div>
+
+    <!-- 分类导航 -->
+    <div class="palette-tabs" id="paletteTabs"></div>
+
+    <!-- 色盘主体 -->
+    <div class="palette-wrap" id="paletteWrap"></div>
+  </div>
+
+  <!-- 坐标跳转弹窗 -->
+  <div class="modal-mask" id="jumpModal">
+    <div class="modal">
+      <h3>精准跳转坐标</h3>
+      <div class="row2">
+        <div class="field"><label>X 坐标 (0 - 999)</label><input type="number" id="jumpX" min="0" max="999"></div>
+        <div class="field"><label>Y 坐标 (0 - 999)</label><input type="number" id="jumpY" min="0" max="999"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-sm" onclick="closeModals()">取消</button>
+        <button class="place-btn" style="min-width:84px;height:34px;" id="jumpConfirm"><span class="btn-label">立即前往</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 昵称弹窗 -->
+  <div class="modal-mask" id="nickModal">
+    <div class="modal">
+      <h3>设置署名昵称</h3>
+      <div class="field">
+        <label>其他人点选你绘制的像素时会看到该名字（最多 20 字）</label>
+        <input type="text" id="nickInput" maxlength="20" placeholder="例如：像素画师 / 祥子">
+      </div>
+      <div class="modal-footer">
+        <button class="btn-sm" onclick="closeModals()">取消</button>
+        <button class="place-btn" style="min-width:84px;height:34px;" id="nickSave"><span class="btn-label">保存昵称</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 参考底图弹窗 -->
+  <div class="modal-mask" id="overlayModal">
+    <div class="modal">
+      <h3>本地半透明参考图</h3>
+      <div class="field">
+        <label>选择图片（1 图片像素对应 1 画布格子，仅自己可见）</label>
+        <input type="file" id="overlayFile" accept="image/*">
+      </div>
+      <div class="row2">
+        <div class="field"><label>左上角 X</label><input type="number" id="ovX" value="0"></div>
+        <div class="field"><label>左上角 Y</label><input type="number" id="ovY" value="0"></div>
+      </div>
+      <div class="field">
+        <label>不透明度：<span id="ovAlphaVal">45</span>%</label>
+        <input type="range" id="ovAlpha" min="0" max="100" value="45" style="width:100%;">
+      </div>
+      <div class="modal-footer">
+        <button class="btn-sm" id="ovClear">清除参考图</button>
+        <button class="place-btn" style="min-width:76px;height:34px;" onclick="closeModals()"><span class="btn-label">完成</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 快捷键与操作指南弹窗 -->
+  <div class="modal-mask" id="helpModal">
+    <div class="modal">
+      <h3>画室操作与快捷键</h3>
+      <div class="kbd-list">
+        <div class="kbd-row"><span>确认放置选中像素</span><span class="kbd-tag mono">Space / Enter</span></div>
+        <div class="kbd-row"><span>按住拖拽连续作画</span><span class="kbd-tag mono">Shift + 左键拖动</span></div>
+        <div class="kbd-row"><span>快速吸取画布像素颜色</span><span class="kbd-tag mono">鼠标右键 / E</span></div>
+        <div class="kbd-row"><span>切换「确认 / 即点连画」模式</span><span class="kbd-tag mono">Q</span></div>
+        <div class="kbd-row"><span>秒切最近使用的 10 个颜色</span><span class="kbd-tag mono">1 ~ 9, 0</span></div>
+        <div class="kbd-row"><span>微调选中像素格位置</span><span class="kbd-tag mono">WASD / 方向键</span></div>
+        <div class="kbd-row"><span>开关像素网格 / 小地图 / 适应全图</span><span class="kbd-tag mono">G / M / F</span></div>
+      </div>
+      <div class="modal-footer">
+        <button class="place-btn" style="min-width:76px;height:34px;" onclick="closeModals()"><span class="btn-label">知道了</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ====== 后端地址配置 ======
+    const API_BASE = window.MINI_PLACE_API_BASE || "http://127.0.0.1:8787";
+    const WS_BASE = API_BASE.replace(/^http/, "ws");
+    const $ = (id) => document.getElementById(id);
+
+    // 256 色元数据字典：[hex, 中文名, 英文名, 分类, 色相, 亮度, 饱和度]
+    const PALETTE_CATALOG = [["#FFFFFF", "纯白", "Pure White", "gray", 0.0, 100.0, 0.0], ["#F5F5F5", "雪白", "Snow White", "gray", 0.0, 96.1, 0.0], ["#E0E0E0", "亮灰", "Light Gray", "gray", 0.0, 87.8, 0.0], ["#BDBDBD", "银灰", "Silver Gray", "gray", 0.0, 74.1, 0.0], ["#9E9E9E", "中灰", "Medium Gray", "gray", 0.0, 62.0, 0.0], ["#757575", "深灰", "Dim Gray", "gray", 0.0, 45.9, 0.0], ["#424242", "炭灰", "Charcoal", "gray", 0.0, 25.9, 0.0], ["#000000", "纯黑", "Pure Black", "gray", 0.0, 0.0, 0.0], ["#FFCDD2", "樱粉", "Blossom Pink", "red", 354.0, 90.2, 100.0], ["#FF99AA", "甜粉", "Candy Pink", "red", 350.0, 80.0, 100.0], ["#FF6B9D", "玫瑰粉", "Rose Pink", "red", 339.7, 71.0, 100.0], ["#E91E63", "玫红", "Cerise", "red", 339.6, 51.6, 82.2], ["#E50000", "鲜红", "Crimson Red", "red", 0.0, 44.9, 100.0], ["#B71C1C", "暗红", "Deep Red", "red", 0.0, 41.4, 73.5], ["#7F0000", "酒红", "Maroon", "red", 0.0, 24.9, 100.0], ["#FF4500", "朱红橙", "Orange Red", "orange", 16.2, 50.0, 100.0], ["#FF8A65", "珊瑚橙", "Coral Orange", "orange", 14.4, 69.8, 100.0], ["#FFA800", "亮橙", "Vivid Orange", "orange", 39.5, 50.0, 100.0], ["#FFD635", "明黄", "Bright Yellow", "yellow", 47.8, 60.4, 100.0], ["#FFF59D", "柠檬奶油", "Lemon Cream", "yellow", 53.9, 80.8, 100.0], ["#E5D900", "金丝雀黄", "Canary Yellow", "yellow", 56.9, 44.9, 100.0], ["#C0CA33", "青柠黄", "Pear Lime", "green", 64.0, 49.6, 59.7], ["#94E044", "嫩绿", "Spring Lime", "green", 89.2, 57.3, 71.6], ["#02BE01", "翠绿", "Emerald Green", "green", 119.7, 37.5, 99.0], ["#00A368", "松石绿", "Jade Green", "green", 158.3, 32.0, 100.0], ["#26A69A", "青碧", "Teal", "teal", 174.4, 40.0, 62.7], ["#00D3DD", "亮青", "Bright Cyan", "teal", 182.7, 43.3, 100.0], ["#51E9F4", "天青", "Aqua Sky", "teal", 184.0, 63.7, 88.1], ["#B2EBF2", "冰青", "Ice Cyan", "teal", 186.6, 82.4, 71.1], ["#3690EA", "天蓝", "Dodger Blue", "blue", 210.0, 56.5, 81.1], ["#0083C7", "海蓝", "Ocean Blue", "blue", 200.5, 39.0, 100.0], ["#2450A4", "钴蓝", "Cobalt Blue", "blue", 219.4, 39.2, 64.0], ["#0000EA", "纯蓝", "Ultramarine", "blue", 240.0, 45.9, 100.0], ["#3F51B5", "靛蓝", "Indigo", "blue", 230.8, 47.8, 48.4], ["#7E57C2", "堇紫", "Iris Purple", "purple", 261.9, 55.1, 46.7], ["#811E9F", "深紫", "Royal Purple", "purple", 286.0, 37.1, 68.3], ["#B44AC0", "兰紫", "Orchid", "purple", 293.9, 52.2, 48.4], ["#CF6EE4", "亮紫", "Light Violet", "purple", 289.3, 66.3, 68.6], ["#F8BBD0", "浅粉紫", "Pastel Pink", "red", 339.3, 85.3, 81.3], ["#FFA7D1", "泡泡糖粉", "Bubblegum", "red", 331.4, 82.7, 100.0], ["#FFECB3", "杏仁奶白", "Cream Buff", "skin", 45.0, 85.1, 100.0], ["#FFE0B2", "浅杏肤色", "Fair Peach", "skin", 35.8, 84.9, 100.0], ["#FFCCBC", "蜜桃腮红", "Peach Blush", "skin", 14.3, 86.9, 100.0], ["#D7CCC8", "暖雾灰", "Warm Mist", "earth", 16.0, 81.4, 15.8], ["#BCAAA4", "藕荷灰褐", "Taupe", "earth", 15.0, 69.0, 15.2], ["#A1887F", "浅灰褐", "Warm Umber", "earth", 15.9, 56.5, 15.3], ["#8D6E63", "可可褐", "Cocoa Brown", "earth", 15.7, 47.1, 17.5], ["#6D482F", "深栗棕", "Chestnut", "earth", 24.2, 30.6, 39.7], ["#FFDAB9", "柔桃肤色", "Peach Puff", "skin", 28.3, 86.3, 100.0], ["#F5CBA7", "暖象牙肤", "Warm Ivory", "skin", 27.7, 80.8, 79.6], ["#E8B48C", "自然肤色", "Sand Beige", "skin", 26.1, 72.9, 66.7], ["#D19A66", "小麦肤色", "Honey Tan", "skin", 29.2, 61.0, 53.8], ["#B07A45", "焦糖棕", "Caramel", "skin", 29.7, 48.0, 43.7], ["#8A5A2B", "古铜棕", "Bronze Brown", "earth", 29.7, 35.5, 52.5], ["#5D4037", "深咖棕", "Coffee Brown", "earth", 14.2, 29.0, 25.7], ["#3E2723", "黑巧棕", "Dark Espresso", "earth", 8.9, 19.0, 27.8], ["#E8F5E9", "薄荷雾白", "Mint Mist", "green", 124.6, 93.5, 39.4], ["#C8E6C9", "浅抹茶", "Tea Green", "green", 122.0, 84.3, 37.5], ["#A5D6A7", "粉绿", "Celadon", "green", 122.4, 74.3, 37.4], ["#81C784", "草木绿", "Meadow Green", "green", 122.6, 64.3, 38.5], ["#FFF9C4", "奶白黄", "Butter Milk", "yellow", 53.9, 88.4, 100.0], ["#F0F4C3", "浅芽黄", "Pale Chartreuse", "yellow", 64.9, 86.1, 69.0], ["#D1C4E9", "薰衣草雾", "Lavender Mist", "purple", 261.1, 84.1, 45.7], ["#BBDEFB", "婴儿蓝", "Baby Blue", "blue", 207.2, 85.9, 88.9], ["#FAFAFA", "极亮白", "Alabaster", "gray", 0.0, 98.0, 0.0], ["#ECEFF1", "冷云灰", "Cool Cloud", "gray", 204.0, 93.5, 15.2], ["#CFD8DC", "冷银灰", "Mist Slate", "gray", 198.5, 83.7, 15.7], ["#B0BEC5", "鸽子灰", "Pigeon Gray", "gray", 200.0, 73.1, 15.3], ["#90A4AE", "蓝钢灰", "Cadet Gray", "gray", 200.0, 62.4, 15.6], ["#78909C", "石板灰", "Slate Gray", "gray", 200.0, 54.1, 15.4], ["#607D8B", "青钢灰", "Blue Gray", "gray", 199.5, 46.1, 18.3], ["#455A64", "深石板", "Dark Slate", "gray", 199.4, 33.1, 18.3], ["#37474F", "铅铁灰", "Gunmetal", "gray", 200.0, 26.3, 17.9], ["#263238", "暗影灰", "Outer Space", "gray", 200.0, 18.4, 19.1], ["#1A202C", "墨蓝黑", "Ink Navy", "gray", 220.0, 13.7, 25.7], ["#111318", "鸦羽黑", "Raven Black", "gray", 222.9, 8.0, 17.1], ["#FAF6F0", "羊皮纸白", "Parchment", "gray", 36.0, 96.1, 50.0], ["#EFEBE4", "暖米白", "Almond White", "gray", 38.2, 91.6, 25.6], ["#DCD6CC", "暖石灰", "Bone Gray", "gray", 37.5, 83.1, 18.6], ["#B8B0A4", "暖亚麻灰", "Warm Linen", "gray", 36.0, 68.2, 12.3], ["#8C8275", "暖岩灰", "Stone Gray", "gray", 33.9, 50.4, 9.1], ["#635B51", "烟熏褐灰", "Smoky Umber", "gray", 33.3, 35.3, 10.0], ["#3B332B", "煤烟棕黑", "Soot Brown", "gray", 30.0, 20.0, 15.7], ["#211A1D", "墨紫黑线", "Lineart Plum", "gray", 334.3, 11.6, 11.9], ["#FFF5EE", "瓷白肌", "Porcelain Skin", "skin", 24.7, 96.7, 100.0], ["#FFEEE2", "冷白肤色", "Cool Fair", "skin", 24.8, 94.3, 100.0], ["#FFE5D4", "奶杏肤色", "Bisque Skin", "skin", 23.7, 91.6, 100.0], ["#FFD7BE", "柔肤浅调", "Soft Flesh", "skin", 23.1, 87.3, 100.0], ["#FFC8A8", "暖桃肌", "Apricot Skin", "skin", 22.1, 82.9, 100.0], ["#F7B794", "清透中肤", "Natural Buff", "skin", 21.2, 77.5, 86.1], ["#EBA07A", "珊瑚肤影", "Coral Shade", "skin", 20.2, 70.0, 73.9], ["#DE8B68", "血色暗部", "Subsurface Rose", "skin", 17.8, 63.9, 64.1], ["#C97556", "赤陶肤影", "Terracotta Skin", "skin", 16.2, 56.3, 51.6], ["#AD5D45", "暖红棕影", "Sienna Shadow", "skin", 13.8, 47.5, 43.0], ["#8C4633", "深棕肤影", "Umber Skin", "skin", 12.8, 37.5, 46.6], ["#693224", "浓咖肤影", "Deep Mahogany", "skin", 12.2, 27.6, 48.9], ["#F9E4C8", "亚麻浅金发", "Platinum Blonde", "skin", 34.3, 88.0, 80.3], ["#F2CE99", "香槟金发", "Champagne Hair", "skin", 35.7, 77.5, 77.4], ["#E0AE68", "蜂蜜金发", "Honey Blonde", "skin", 35.0, 64.3, 65.9], ["#C48B45", "栗金发", "Dirty Blonde", "skin", 33.1, 52.0, 51.8], ["#9C632E", "榛果棕发", "Hazelnut Hair", "skin", 28.9, 39.6, 54.5], ["#73421B", "胡桃木发", "Walnut Hair", "skin", 26.6, 27.8, 62.0], ["#F7D4D8", "冷调腮红", "Cool Blush", "skin", 353.1, 90.0, 68.6], ["#F2A7B3", "少女腮红", "Maiden Blush", "skin", 350.4, 80.2, 74.3], ["#E07A8C", "豆沙唇色", "Dusty Rose Lip", "skin", 349.4, 67.8, 62.2], ["#C25268", "莓果唇色", "Berry Lip", "skin", 348.2, 54.1, 47.9], ["#EAD7C5", "冷调米肤", "Oatmeal Skin", "skin", 29.2, 84.5, 46.8], ["#C7A78B", "橄榄麦肤", "Olive Tan", "skin", 28.0, 66.3, 34.9], ["#FFE4EC", "雾樱白粉", "Misty Sakura", "red", 342.2, 94.7, 100.0], ["#FFB3C6", "初樱粉", "Sakura Petal", "red", 345.0, 85.1, 100.0], ["#FF85A1", "火烈鸟粉", "Flamingo", "red", 346.2, 76.1, 100.0], ["#FF4D6D", "西瓜红", "Watermelon", "red", 349.2, 65.1, 100.0], ["#FF1E56", "霓虹玫红", "Neon Crimson", "red", 345.1, 55.9, 100.0], ["#D90429", "帝国红", "Imperial Red", "red", 349.6, 43.3, 96.4], ["#A4133C", "红宝石", "Ruby Red", "red", 343.0, 35.9, 79.2], ["#800F2F", "勃艮第酒红", "Burgundy", "red", 343.0, 28.0, 79.0], ["#590D22", "黑樱桃", "Black Cherry", "red", 343.4, 20.0, 74.5], ["#3B0412", "暗血红", "Blood Shadow", "red", 344.7, 12.4, 87.3], ["#FFD6D6", "浅珊粉", "Baby Coral", "red", 0.0, 92.0, 100.0], ["#FFA5A5", "鲑鱼浅红", "Light Salmon", "red", 0.0, 82.4, 100.0], ["#FA7070", "山茶红", "Camellia", "red", 0.0, 71.0, 93.2], ["#EF3B36", "朱砂红", "Cinnabar", "red", 1.6, 57.5, 85.3], ["#C92A2A", "石榴红", "Pomegranate", "red", 0.0, 47.6, 65.4], ["#991B1B", "铁锈暗红", "Carmine Dark", "red", 0.0, 35.3, 70.0], ["#611111", "干涸红影", "Oxblood", "red", 0.0, 22.4, 70.2], ["#E5989B", "干燥玫瑰", "Old Rose", "red", 357.7, 74.7, 59.7], ["#B56576", "烟粉紫红", "Mauvewood", "red", 347.2, 55.3, 35.1], ["#6D2E46", "梅子酒红", "Plum Wine", "red", 337.1, 30.4, 40.6], ["#FFF0E5", "蜜杏雾白", "Seashell", "orange", 25.4, 94.9, 100.0], ["#FFD1B3", "杏子奶昔", "Apricot Cream", "orange", 23.7, 85.1, 100.0], ["#FFB085", "蜜瓜橙", "Melon", "orange", 21.1, 76.1, 100.0], ["#FF9248", "柑橘橙", "Tangerine", "orange", 24.3, 64.1, 100.0], ["#FF6D00", "琥珀鲜橙", "Safety Orange", "orange", 25.6, 50.0, 100.0], ["#E65100", "柿子橙", "Persimmon", "orange", 21.1, 45.1, 100.0], ["#BF360C", "赤铁锈橙", "Burnt Orange", "orange", 14.1, 39.8, 88.2], ["#872308", "红炉暗橙", "Furnace Rust", "orange", 12.8, 28.0, 88.8], ["#4E1405", "焦糖暗褐", "Scorched Rust", "orange", 12.3, 16.3, 88.0], ["#FF7F50", "鲜珊瑚", "Coral", "orange", 16.1, 65.7, 100.0], ["#F46036", "丹霞橙", "Mandarin", "orange", 13.3, 58.4, 89.6], ["#D94E28", "赤陶橙", "Terracotta", "orange", 12.9, 50.4, 70.0], ["#B33F1E", "砖窑红橙", "Brick Kiln", "orange", 13.3, 41.0, 71.3], ["#E07A5F", "陶土粉橙", "Sunbaked Clay", "orange", 12.6, 62.5, 67.5], ["#C85A32", "赤铜色", "Copper", "orange", 16.0, 49.0, 60.0], ["#9A3B1E", "褐铁矿", "Ochre Rust", "orange", 14.0, 36.1, 67.4], ["#FFFDF0", "象牙高光", "Ivory Glow", "yellow", 52.0, 97.1, 100.0], ["#FFF3B0", "香草奶油", "Vanilla", "yellow", 50.9, 84.5, 100.0], ["#FFE66D", "向日葵浅黄", "Maize", "yellow", 49.7, 71.4, 100.0], ["#FFC300", "皇室金黄", "Mikado Gold", "yellow", 45.9, 50.0, 100.0], ["#FFAA00", "琥珀金", "Amber", "yellow", 40.0, 50.0, 100.0], ["#E08E00", "古董金", "Harvest Gold", "yellow", 38.0, 43.9, 100.0], ["#B86E00", "黄铜暗金", "Dark Goldenrod", "yellow", 35.9, 36.1, 100.0], ["#8A4F00", "褐琥珀", "Raw Sienna", "yellow", 34.3, 27.1, 100.0], ["#5C3300", "暗金阴影", "Bistre", "yellow", 33.3, 18.0, 100.0], ["#F4E285", "鹅黄", "Flax", "yellow", 50.3, 73.9, 83.5], ["#E9C46A", "沙漠金", "Sand Gold", "yellow", 42.5, 66.5, 74.3], ["#D4A338", "黄赭石", "Yellow Ochre", "yellow", 41.2, 52.5, 64.5], ["#A87C28", "青铜金", "Antique Brass", "yellow", 39.4, 40.8, 61.5], ["#7D5A18", "暗芥末棕", "Dark Mustard", "yellow", 39.2, 29.2, 67.8], ["#FFEE32", "荧光柠檬", "Cyber Yellow", "yellow", 55.0, 59.8, 100.0], ["#C9B800", "橄榄金", "Citrine", "yellow", 54.9, 39.4, 100.0], ["#F1F8E9", "露水嫩白", "Honeydew", "green", 88.0, 94.3, 51.7], ["#DCEDC8", "青苹果浅绿", "Sprout", "green", 87.6, 85.7, 50.7], ["#C5E1A5", "开心果绿", "Pistachio", "green", 88.0, 76.5, 50.0], ["#AED581", "抹茶亮绿", "Matcha", "green", 87.9, 67.1, 50.0], ["#9CCC65", "嫩芽绿", "Olivine", "green", 88.0, 59.8, 50.2], ["#7CB342", "苹果绿", "Apple Green", "green", 89.2, 48.0, 46.1], ["#558B2F", "叶绿", "Sap Green", "green", 95.2, 36.5, 49.5], ["#33691E", "丛林深绿", "Hunter Green", "green", 103.2, 26.5, 55.6], ["#1B4314", "暗林绿", "Deep Woods", "green", 111.1, 17.1, 54.0], ["#0D260A", "深渊森林", "Forest Abyss", "green", 113.6, 9.4, 58.3], ["#B9FBC0", "薄荷冰绿", "Magic Mint", "green", 126.4, 85.5, 89.2], ["#52B788", "高山草甸", "Mint Leaf", "green", 152.1, 52.0, 41.2], ["#40916C", "翡翠绿", "Viridian", "green", 152.6, 41.0, 38.8], ["#2D6A4F", "冷杉绿", "Pine Green", "green", 153.4, 29.6, 40.4], ["#1B4332", "墨绿", "Brunswick Green", "green", 154.5, 18.4, 42.6], ["#081C15", "鸦绿黑", "Jungle Ink", "green", 159.0, 7.1, 55.6], ["#D9ED92", "柳芽黄绿", "Mindaro", "green", 73.2, 75.1, 71.7], ["#B5E48C", "青柠抹茶", "Key Lime", "green", 92.0, 72.2, 62.0], ["#76C893", "碧玉绿", "Shamrock", "green", 141.2, 62.4, 42.7], ["#A3B18A", "鼠尾草绿", "Sage", "green", 81.5, 61.8, 20.0], ["#6B705C", "灰橄榄", "Artichoke", "green", 75.0, 40.0, 9.8], ["#588157", "蕨类绿", "Fern Green", "green", 118.6, 42.4, 19.4], ["#3A5A40", "苔藓暗绿", "Moss Shadow", "green", 131.2, 29.0, 21.6], ["#4A5D23", "军绿橄榄", "Olive Drab", "green", 79.7, 25.1, 45.3], ["#E0F7FA", "冰川白青", "Glacier Cyan", "teal", 186.9, 92.9, 72.2], ["#80DEEA", "浅湖青", "Sky Aqua", "teal", 186.8, 71.0, 71.6], ["#26C6DA", "马尔代夫青", "Turquoise", "teal", 186.7, 50.2, 70.9], ["#00ACC1", "孔雀青", "Pacific Cyan", "teal", 186.5, 37.8, 100.0], ["#00838F", "深海青", "Teal Blue", "teal", 185.0, 28.0, 100.0], ["#006064", "暗孔雀绿", "Deep Petrol", "teal", 182.4, 19.6, 100.0], ["#00363A", "深海墨青", "Abyssal Teal", "teal", 184.1, 11.4, 100.0], ["#99E2B4", "海泡石绿", "Seafoam", "teal", 142.2, 74.3, 55.7], ["#64DFDF", "荧光碧蓝", "Electric Tiffany", "teal", 180.0, 63.3, 65.8], ["#48BFE3", "晴空青蓝", "Aero Cyan", "teal", 193.9, 58.6, 73.5], ["#00F5D4", "赛博薄荷", "Cyber Mint", "teal", 171.9, 48.0, 100.0], ["#00BBF9", "霓虹天青", "Capri Cyan", "teal", 194.9, 48.8, 100.0], ["#0A9396", "青瓷色", "Celadon Teal", "teal", 181.3, 31.4, 87.5], ["#005F73", "蓝绿暗影", "Midnight Petrol", "teal", 190.4, 22.5, 100.0], ["#5F9EA0", "卡其青蓝", "Cadet Teal", "teal", 181.8, 50.0, 25.5], ["#2F4F4F", "暗岩青灰", "Dark Slate Teal", "teal", 180.0, 24.7, 25.4], ["#E3F2FD", "晴云白蓝", "Alice Blue", "blue", 205.4, 94.1, 86.7], ["#90CAF9", "勿忘我浅蓝", "Forget-Me-Not", "blue", 206.9, 77.1, 89.7], ["#64B5F6", "矢车菊亮蓝", "Cornflower", "blue", 206.7, 67.8, 89.0], ["#42A5F5", "蔚蓝", "Azure", "blue", 206.8, 61.0, 89.9], ["#1E88E5", "晴空蓝", "Cerulean", "blue", 208.0, 50.8, 79.3], ["#1565C0", "宝石蓝", "Sapphire", "blue", 211.9, 41.8, 80.3], ["#0D47A1", "皇家深蓝", "Royal Navy", "blue", 216.5, 34.1, 85.1], ["#072A60", "普鲁士蓝", "Prussian Blue", "blue", 216.4, 20.2, 86.4], ["#031536", "午夜深蓝", "Midnight Blue", "blue", 218.8, 11.2, 89.5], ["#A2D2FF", "冰晶蓝", "Uranian Blue", "blue", 209.0, 81.8, 100.0], ["#4361EE", "电光蓝", "Neon Royal", "blue", 229.5, 59.8, 83.4], ["#3A0CA3", "深宙靛蓝", "Zaffre", "blue", 258.3, 34.3, 86.3], ["#1D3557", "海军制服蓝", "Space Cadet", "blue", 215.2, 22.7, 50.0], ["#457B9D", "钢青蓝", "Steel Blue", "blue", 203.2, 44.3, 38.9], ["#A8DADC", "粉雾冰蓝", "Powder Blue", "blue", 182.3, 76.1, 42.6], ["#5C6BC0", "风信子靛", "Hyacinth", "blue", 231.0, 55.7, 44.2], ["#3949AB", "群青靛", "Celtic Indigo", "blue", 231.6, 44.7, 50.0], ["#283593", "暮色深靛", "Twilight Indigo", "blue", 232.7, 36.7, 57.2], ["#1A237E", "星空暗靛", "Cosmic Indigo", "blue", 234.6, 29.8, 65.8], ["#748CAB", "牛仔雾蓝", "Denim Mist", "blue", 213.8, 56.3, 24.7], ["#3E5C76", "风暴海蓝", "Storm Blue", "blue", 207.9, 35.3, 31.1], ["#0D1B2A", "深渊蓝黑", "Abyss Navy", "blue", 211.0, 10.8, 52.7], ["#F3E5F5", "丁香雾白", "Lilac Mist", "purple", 292.5, 92.9, 44.4], ["#E1BEE7", "浅丁香紫", "Thistle", "purple", 291.2, 82.5, 46.1], ["#CE93D8", "紫藤花", "Wisteria", "purple", 291.3, 71.2, 46.9], ["#BA68C8", "紫罗兰", "Amethyst", "purple", 291.2, 59.6, 46.6], ["#AB47BC", "木槿紫", "Heliotrope", "purple", 291.3, 50.8, 46.6], ["#8E24AA", "拜占庭紫", "Byzantine", "purple", 287.5, 40.4, 65.0], ["#6A1B9A", "帝国深紫", "Eminence", "purple", 277.3, 35.5, 70.2], ["#4A148C", "暗夜巫紫", "Mardi Gras", "purple", 267.0, 31.4, 75.0], ["#28064F", "虚空暗紫", "Void Violet", "purple", 267.9, 16.7, 85.9], ["#B388FF", "星云亮紫", "Mauve Glow", "purple", 261.7, 76.7, 100.0], ["#7C4DFF", "电光紫", "Electric Violet", "purple", 255.8, 65.1, 100.0], ["#651FFF", "紫外光", "Ultraviolet", "purple", 258.8, 56.1, 100.0], ["#311B92", "深渊靛紫", "Deep Indigo", "purple", 251.1, 33.9, 68.8], ["#FF70A6", "霓虹粉紫", "Tickle Pink", "purple", 337.3, 72.0, 100.0], ["#FF007F", "赛博洋红", "Bright Rose", "purple", 330.1, 50.0, 100.0], ["#F72585", "激光品红", "Neon Magenta", "purple", 332.6, 55.7, 92.9], ["#B5179E", "桑葚品红", "Fandango", "purple", 308.7, 40.0, 77.5], ["#7209B7", "霓虹暗紫", "Grape", "purple", 276.2, 37.6, 90.6], ["#480CA8", "暗影电紫", "Dark Violet", "purple", 263.1, 35.3, 86.7], ["#3C096C", "波斯暗紫", "Persian Night", "purple", 270.9, 22.9, 84.6], ["#F5EBE0", "亚麻白沙", "Linen Sand", "earth", 31.4, 92.0, 51.2], ["#E3D5CA", "石灰华", "Travertine", "earth", 26.4, 84.1, 30.9], ["#D5BDAF", "浅驼色", "Desert Khaki", "earth", 22.1, 76.1, 31.1], ["#C6AC8F", "卡其砂岩", "Sandstone", "earth", 31.6, 66.9, 32.5], ["#9C6644", "马鞍皮革", "Saddle Leather", "earth", 23.2, 43.9, 39.3], ["#7F5539", "雪松木", "Cedar Wood", "earth", 24.0, 36.1, 38.0], ["#582F0E", "红木棕", "Russet Wood", "earth", 26.8, 20.0, 72.5], ["#3D1E05", "树皮暗棕", "Bark Shadow", "earth", 26.8, 12.9, 84.8], ["#24140E", "焦木黑棕", "Charred Oak", "earth", 16.4, 9.8, 44.0], ["#E5E7EB", "亮铬银", "Chrome Silver", "earth", 220.0, 91.0, 13.0], ["#9CA3AF", "拉丝铝灰", "Brushed Steel", "earth", 217.9, 64.9, 10.6], ["#6B7280", "铸铁灰", "Cast Iron", "earth", 220.0, 46.1, 8.9], ["#D4AF37", "纯金箔", "Metallic Gold", "earth", 45.9, 52.4, 64.6], ["#CD7F32", "古青铜", "Metallic Bronze", "earth", 29.8, 50.0, 60.8]];
+    const CATALOG_BY_HEX = new Map();
+    PALETTE_CATALOG.forEach((row, idx) => {
+      CATALOG_BY_HEX.set(row[0].toUpperCase(), {
+        idx, hex: row[0].toUpperCase(), zh: row[1], en: row[2],
+        cat: row[3], h: row[4], l: row[5], s: row[6]
+      });
+    });
+
+    const CATEGORIES = [
+      { id: "all", label: "全部", dot: "conic-gradient(#f43f5e, #f59e0b, #10b981, #38bdf8, #8b5cf6, #f43f5e)" },
+      { id: "recent", label: "最近", dot: "#38bdf8" },
+      { id: "used", label: "画布热色", dot: "#f59e0b" },
+      { id: "gray", label: "黑白灰", dot: "linear-gradient(135deg, #ffffff 50%, #334155 50%)" },
+      { id: "skin", label: "肤发", dot: "#f5cba7" },
+      { id: "red", label: "红粉", dot: "#f43f5e" },
+      { id: "orange", label: "橙褐", dot: "#fb923c" },
+      { id: "yellow", label: "明黄", dot: "#facc15" },
+      { id: "green", label: "翠绿", dot: "#22c55e" },
+      { id: "teal", label: "青碧", dot: "#14b8a6" },
+      { id: "blue", label: "蔚蓝", dot: "#3b82f6" },
+      { id: "purple", label: "紫罗兰", dot: "#a855f7" },
+      { id: "earth", label: "大地金属", dot: "#b07a45" }
+    ];
+
+    // ====== 核心全局状态（保持变量名与函数签名 100% 兼容 mini-place-bridge.js / AutoBOT） ======
+    let W = 1000, H = 1000, COOLDOWN_SEC = 1;
+    let PALETTE = [];
+    let paletteEntries = [];
+    let boardData = null;
+    const boardCanvas = document.createElement("canvas");
+    const boardCtx = boardCanvas.getContext("2d", { alpha: false });
+
+    const viewport = $("viewport");
+    const ctx = viewport.getContext("2d", { alpha: false });
+    let viewW = window.innerWidth, viewH = window.innerHeight, dpr = window.devicePixelRatio || 1;
+
+    const minimapCanvas = $("minimapCanvas");
+    const minimapCtx = minimapCanvas.getContext("2d");
+    let minimapVisible = window.innerWidth > 768;
+    let minimapDirty = true;
+
+    let camX = 500, camY = 500, zoom = 1;
+    let selected = null;
+    let hoverWorld = null;     // 桌面端实时鼠标指向格子，彻底解决白底找不到光标
+    let selectedColor = 0;
+    let eyedropper = false;
+    let fastPaintMode = false;
+    let showGrid = true;
+    let nextAllowedAt = 0;
+    let ws = null, pingTimer = null, reconnectDelay = 1000;
+    let dirtyRender = true;
+    let inspectTimer = null;
+
+    let activeCategory = "all";
+    let searchQuery = "";
+    let recentColors = [];
+    try {
+      recentColors = JSON.parse(localStorage.getItem("mp_recent_colors") || "[7,12,29,23,18,35,0,15]");
+      if (!Array.isArray(recentColors) || !recentColors.length) recentColors = [7, 12, 29, 23, 18, 35, 0];
+    } catch { recentColors = [7, 12, 29, 23, 18, 35, 0]; }
+
+    const overlay = { img: null, x: 0, y: 0, alpha: 0.45 };
+
+    // 工作区暗色点阵纹理（让画布边界外极具专业画室质感）
+    const bgPatternCanvas = document.createElement("canvas");
+    bgPatternCanvas.width = 24;
+    bgPatternCanvas.height = 24;
+    const bgpCtx = bgPatternCanvas.getContext("2d");
+    bgpCtx.fillStyle = "#080a0f";
+    bgpCtx.fillRect(0, 0, 24, 24);
+    bgpCtx.fillStyle = "rgba(148, 163, 184, 0.10)";
+    bgpCtx.beginPath();
+    bgpCtx.arc(12, 12, 1, 0, Math.PI * 2);
+    bgpCtx.fill();
+    const workspacePattern = ctx.createPattern(bgPatternCanvas, "repeat");
+
+    let token = localStorage.getItem("mp_token");
+    if (!token) {
+      token = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+      localStorage.setItem("mp_token", token);
+    }
+    let nickname = localStorage.getItem("mp_nick") || ("群友_" + token.slice(0, 4));
+    $("nickLabel").textContent = nickname;
+
+    function syncMinimapVisibility() {
+      $("minimapCard").classList.toggle("hidden", !minimapVisible);
+      $("minimapToggleBtn").classList.toggle("active", minimapVisible);
+      if (minimapVisible) requestRender();
+    }
+    syncMinimapVisibility();
+
+    function showToast(msg, ms = 2100) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove("show"), ms);
+    }
+
+    function closeModals() {
+      document.querySelectorAll(".modal-mask").forEach(m => m.classList.remove("show"));
+    }
+    document.querySelectorAll(".modal-mask").forEach(mask => {
+      mask.addEventListener("click", (e) => { if (e.target === mask) closeModals(); });
+    });
+
+    function hexToRgb(hex) {
+      const h = String(hex || "#FFFFFF").replace("#", "");
+      return [parseInt(h.slice(0, 2), 16) || 0, parseInt(h.slice(2, 4), 16) || 0, parseInt(h.slice(4, 6), 16) || 0];
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+      }
+      return [h * 360, s * 100, l * 100];
+    }
+
+    function rgbToLab(r, g, b) {
+      let x, y, z;
+      r /= 255; g /= 255; b /= 255;
+      r = r > 0.04045 ? Math.pow((r + 0.055) / 1.055, 2.4) : r / 12.92;
+      g = g > 0.04045 ? Math.pow((g + 0.055) / 1.055, 2.4) : g / 12.92;
+      b = b > 0.04045 ? Math.pow((b + 0.055) / 1.055, 2.4) : b / 12.92;
+      x = (r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047;
+      y = (r * 0.2126 + g * 0.7152 + b * 0.0722) / 1.00000;
+      z = (r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883;
+      x = x > 0.008856 ? Math.cbrt(x) : (7.787 * x) + 16 / 116;
+      y = y > 0.008856 ? Math.cbrt(y) : (7.787 * y) + 16 / 116;
+      z = z > 0.008856 ? Math.cbrt(z) : (7.787 * z) + 16 / 116;
+      return [(116 * y) - 16, 500 * (x - y), 200 * (y - z)];
+    }
+
+    function findNearestPaletteIndex(hex) {
+      const [r, g, b] = hexToRgb(hex);
+      const [l1, a1, b1] = rgbToLab(r, g, b);
+      let bestIdx = 0, bestD = Infinity;
+      for (let i = 0; i < paletteEntries.length; i++) {
+        const [l2, a2, b2] = paletteEntries[i].lab;
+        const d = (l1 - l2) ** 2 + (a1 - a2) ** 2 + (b1 - b2) ** 2;
+        if (d < bestD) { bestD = d; bestIdx = i; }
+      }
+      return bestIdx;
+    }
+
+    function getMobileSafeCanvasCenterOffset() {
+      if (viewW <= 768) {
+        const dockH = $("bottomDock")?.offsetHeight || 140;
+        return Math.min(80, dockH * 0.28);
+      }
+      return 0;
+    }
+
+    function fitCanvasToScreen() {
+      const isMob = viewW <= 768;
+      const availW = viewW - (isMob ? 24 : 120);
+      const dockH = $("bottomDock")?.offsetHeight || 160;
+      const availH = viewH - dockH - (isMob ? 70 : 90);
+      zoom = Math.max(0.25, Math.min(availW / W, Math.max(180, availH) / H));
+      camX = W / 2;
+      const offsetPx = getMobileSafeCanvasCenterOffset();
+      camY = H / 2 + (offsetPx / zoom);
+      clampCamera();
+      requestRender();
+    }
+
+    function resizeViewport() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      viewW = window.innerWidth;
+      viewH = window.innerHeight;
+      viewport.width = Math.floor(viewW * dpr);
+      viewport.height = Math.floor(viewH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      requestRender();
+    }
+    window.addEventListener("resize", resizeViewport);
+
+    function clampCamera() {
+      const minZ = Math.min(viewW / W, viewH / H) * 0.45;
+      zoom = Math.max(Math.min(minZ, 0.18), Math.min(zoom, 56));
+      camX = Math.max(-W * 0.12, Math.min(W * 1.12, camX));
+      camY = Math.max(-H * 0.12, Math.min(H * 1.25, camY));
+    }
+
+    function screenToWorld(sx, sy) {
+      return {
+        x: Math.floor((sx - viewW / 2) / zoom + camX),
+        y: Math.floor((sy - viewH / 2) / zoom + camY)
+      };
+    }
+
+    function requestRender() { dirtyRender = true; }
+
+    function renderMinimap() {
+      if (!minimapVisible || !boardData) return;
+      const mw = minimapCanvas.width, mh = minimapCanvas.height;
+      minimapCtx.clearRect(0, 0, mw, mh);
+      minimapCtx.imageSmoothingEnabled = true;
+      minimapCtx.drawImage(boardCanvas, 0, 0, W, H, 0, 0, mw, mh);
+
+      // 当前视口框（黑白双色描边，白底黑底均清晰可见）
+      const vx0 = ((0 - viewW / 2) / zoom + camX) / W * mw;
+      const vy0 = ((0 - viewH / 2) / zoom + camY) / H * mh;
+      const vw = (viewW / zoom) / W * mw;
+      const vh = (viewH / zoom) / H * mh;
+
+      minimapCtx.save();
+      minimapCtx.strokeStyle = "rgba(7, 10, 18, 0.9)";
+      minimapCtx.lineWidth = 3;
+      minimapCtx.strokeRect(vx0, vy0, vw, vh);
+      minimapCtx.strokeStyle = "#38bdf8";
+      minimapCtx.lineWidth = 1.5;
+      minimapCtx.strokeRect(vx0, vy0, vw, vh);
+      minimapCtx.restore();
+    }
+
+    function renderLoop() {
+      if (dirtyRender && boardData) {
+        dirtyRender = false;
+        draw();
+        renderMinimap();
+      }
+      requestAnimationFrame(renderLoop);
+    }
+
+    function draw() {
+      // 1. 专业暗色点阵工作台背景
+      ctx.fillStyle = workspacePattern || "#080a0f";
+      ctx.fillRect(0, 0, viewW, viewH);
+
+      const x0 = Math.max(0, Math.floor(camX - viewW / (2 * zoom)));
+      const y0 = Math.max(0, Math.floor(camY - viewH / (2 * zoom)));
+      const x1 = Math.min(W, Math.ceil(camX + viewW / (2 * zoom)));
+      const y1 = Math.min(H, Math.ceil(camY + viewH / (2 * zoom)));
+
+      const bx = (0 - camX) * zoom + viewW / 2;
+      const by = (0 - camY) * zoom + viewH / 2;
+      const bw = W * zoom;
+      const bh = H * zoom;
+
+      // 2. 画板立体投影与双层精工边框
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.72)";
+      ctx.shadowBlur = 32;
+      ctx.shadowOffsetY = 10;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(Math.max(-40, bx), Math.max(-40, by), Math.min(viewW + 80, bw), Math.min(viewH + 80, bh));
+      ctx.restore();
+
+      if (x1 > x0 && y1 > y0) {
+        const dx = (x0 - camX) * zoom + viewW / 2;
+        const dy = (y0 - camY) * zoom + viewH / 2;
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(boardCanvas, x0, y0, x1 - x0, y1 - y0, dx, dy, (x1 - x0) * zoom, (y1 - y0) * zoom);
+      }
+
+      ctx.strokeStyle = "rgba(99, 102, 241, 0.42)";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(bx - 0.75, by - 0.75, bw + 1.5, bh + 1.5);
+
+      // 3. 本地参考底图
+      if (overlay.img && overlay.alpha > 0) {
+        const ox = (overlay.x - camX) * zoom + viewW / 2;
+        const oy = (overlay.y - camY) * zoom + viewH / 2;
+        ctx.save();
+        ctx.globalAlpha = overlay.alpha;
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(overlay.img, ox, oy, overlay.img.width * zoom, overlay.img.height * zoom);
+        ctx.restore();
+      }
+
+      // 4. 双对比度像素网格（支持白底与深色底同时清晰分辨，含 10×10 辅助大格）
+      if (showGrid && zoom >= 9) {
+        ctx.save();
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.13)";
+        ctx.beginPath();
+        for (let gx = x0; gx <= x1; gx++) {
+          const sx = Math.round((gx - camX) * zoom + viewW / 2) + 0.5;
+          ctx.moveTo(sx, Math.max(0, by));
+          ctx.lineTo(sx, Math.min(viewH, by + bh));
+        }
+        for (let gy = y0; gy <= y1; gy++) {
+          const sy = Math.round((gy - camY) * zoom + viewH / 2) + 0.5;
+          ctx.moveTo(Math.max(0, bx), sy);
+          ctx.lineTo(Math.min(viewW, bx + bw), sy);
+        }
+        ctx.stroke();
+
+        if (zoom >= 16) {
+          ctx.strokeStyle = "rgba(99, 102, 241, 0.22)";
+          ctx.beginPath();
+          const gxStart = Math.ceil(x0 / 10) * 10;
+          const gyStart = Math.ceil(y0 / 10) * 10;
+          for (let gx = gxStart; gx <= x1; gx += 10) {
+            const sx = Math.round((gx - camX) * zoom + viewW / 2) + 0.5;
+            ctx.moveTo(sx, Math.max(0, by));
+            ctx.lineTo(sx, Math.min(viewH, by + bh));
+          }
+          for (let gy = gyStart; gy <= y1; gy += 10) {
+            const sy = Math.round((gy - camY) * zoom + viewH / 2) + 0.5;
+            ctx.moveTo(Math.max(0, bx), sy);
+            ctx.lineTo(Math.min(viewW, bx + bw), sy);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 5. 桌面端实时鼠标悬停高亮准星（彻底根治纯白画布找不到鼠标指向哪一格！）
+      if (hoverWorld && hoverWorld.x >= 0 && hoverWorld.x < W && hoverWorld.y >= 0 && hoverWorld.y < H) {
+        const hx = (hoverWorld.x - camX) * zoom + viewW / 2;
+        const hy = (hoverWorld.y - camY) * zoom + viewH / 2;
+        ctx.save();
+        if (zoom >= 5) {
+          if (!eyedropper) {
+            ctx.fillStyle = PALETTE[selectedColor] || "#000000";
+            ctx.globalAlpha = 0.52;
+            ctx.fillRect(hx + zoom * 0.14, hy + zoom * 0.14, zoom * 0.72, zoom * 0.72);
+            ctx.globalAlpha = 1;
+          }
+          ctx.strokeStyle = "rgba(7, 10, 18, 0.9)";
+          ctx.lineWidth = 2.4;
+          ctx.strokeRect(hx - 0.5, hy - 0.5, zoom + 1, zoom + 1);
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(hx + 0.5, hy + 0.5, Math.max(1, zoom - 1), Math.max(1, zoom - 1));
+        } else {
+          // 缩小时绘制双色高反差靶环，白底上一眼锁定光标落点
+          const cxp = hx + zoom / 2;
+          const cyp = hy + zoom / 2;
+          ctx.beginPath();
+          ctx.arc(cxp, cyp, 9, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(7, 10, 18, 0.85)";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cxp, cyp, 9, 0, Math.PI * 2);
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 6. 已选中像素格高反差角标锁定框
+      if (selected) {
+        const sx = (selected.x - camX) * zoom + viewW / 2;
+        const sy = (selected.y - camY) * zoom + viewH / 2;
+        const sz = Math.max(zoom, 5);
+        ctx.save();
+        if (zoom >= 4) {
+          ctx.fillStyle = PALETTE[selectedColor] || "#fff";
+          ctx.globalAlpha = 0.78;
+          ctx.fillRect(sx + zoom * 0.16, sy + zoom * 0.16, zoom * 0.68, zoom * 0.68);
+          ctx.globalAlpha = 1;
+        }
+        ctx.strokeStyle = "#070a12";
+        ctx.lineWidth = 3.2;
+        ctx.strokeRect(sx - 0.5, sy - 0.5, sz + 1, sz + 1);
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(sx - 0.5, sy - 0.5, sz + 1, sz + 1);
+        ctx.restore();
+      }
+
+      const cx = selected ? selected.x : Math.max(0, Math.min(W - 1, Math.floor(camX)));
+      const cy = selected ? selected.y : Math.max(0, Math.min(H - 1, Math.floor(camY)));
+      $("coordText").textContent = viewW <= 768 ? `${cx}, ${cy}` : `(${cx}, ${cy}) · ${Math.round(zoom * 100)}%`;
+    }
+
+    function buildBoardFromBytes(bytes) {
+      boardCanvas.width = W;
+      boardCanvas.height = H;
+      const imgData = boardCtx.createImageData(W, H);
+      const u32 = new Uint32Array(imgData.data.buffer);
+      const isLE = new Uint8Array(new Uint32Array([0x11223344]).buffer)[0] === 0x44;
+      const lut = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        const [r, g, b] = hexToRgb(PALETTE[i] || PALETTE[0] || "#FFFFFF");
+        lut[i] = isLE ? ((255 << 24) | (b << 16) | (g << 8) | r) : ((r << 24) | (g << 16) | (b << 8) | 255);
+      }
+      const len = Math.min(bytes.length, W * H);
+      for (let i = 0; i < len; i++) u32[i] = lut[bytes[i]];
+      boardCtx.putImageData(imgData, 0, 0);
+      minimapDirty = true;
+      requestRender();
+    }
+
+    function setPixelLocal(x, y, colorIdx) {
+      if (x < 0 || x >= W || y < 0 || y >= H || !boardData) return;
+      boardData[y * W + x] = colorIdx;
+      boardCtx.fillStyle = PALETTE[colorIdx] || "#FFFFFF";
+      boardCtx.fillRect(x, y, 1, 1);
+      minimapDirty = true;
+      requestRender();
+    }
+
+    function pushRecentColor(idx) {
+      if (idx < 0 || idx >= PALETTE.length) return;
+      recentColors = [idx, ...recentColors.filter(c => c !== idx)].slice(0, 12);
+      try { localStorage.setItem("mp_recent_colors", JSON.stringify(recentColors)); } catch {}
+      renderRecentStrip();
+      if (activeCategory === "recent") renderPaletteSwatches();
+    }
+
+    function updateSelectedColorMeta() {
+      const entry = paletteEntries[selectedColor];
+      const hex = PALETTE[selectedColor] || "#FFFFFF";
+      $("curColorBox").style.background = hex;
+      $("smartColorInput").value = hex.length === 7 ? hex.toLowerCase() : "#ffffff";
+      $("curColorLabel").textContent = entry
+        ? `#${selectedColor} ${entry.zh} ${hex}`
+        : `#${selectedColor} ${hex}`;
+    }
+
+    $("curColorLabel").onclick = async () => {
+      const hex = PALETTE[selectedColor] || "#FFFFFF";
+      try {
+        await navigator.clipboard.writeText(hex);
+        showToast(`已复制色值 ${hex}`);
+      } catch {}
+    };
+
+    function selectColor(idx, recordRecent = false) {
+      if (idx < 0 || idx >= PALETTE.length) return;
+      selectedColor = idx;
+      if (recordRecent) pushRecentColor(idx);
+      updateSelectedColorMeta();
+      document.querySelectorAll("#paletteWrap .swatch").forEach((el) => {
+        el.classList.toggle("active", Number(el.dataset.idx) === idx);
+      });
+      document.querySelectorAll("#recentStrip .swatch-recent").forEach((el) => {
+        el.classList.toggle("active", Number(el.dataset.idx) === idx);
+      });
+      requestRender();
+    }
+
+    function renderRecentStrip() {
+      const strip = $("recentStrip");
+      if (!strip) return;
+      const valid = recentColors.filter(i => i >= 0 && i < PALETTE.length).slice(0, 10);
+      strip.innerHTML = '<span class="recent-label">最近</span>';
+      valid.forEach((cIdx, pos) => {
+        const entry = paletteEntries[cIdx];
+        const hex = PALETTE[cIdx] || "#FFFFFF";
+        const keyHint = pos === 9 ? "0" : String(pos + 1);
+        const btn = document.createElement("div");
+        btn.className = "swatch-recent" + (cIdx === selectedColor ? " active" : "");
+        btn.dataset.idx = cIdx;
+        btn.style.background = hex;
+        btn.title = `[快捷键 ${keyHint}] #${cIdx} ${entry ? entry.zh : ""} ${hex}`;
+        btn.innerHTML = `<span class="swatch-hotkey">${keyHint}</span>`;
+        btn.onclick = () => selectColor(cIdx, false);
+        strip.appendChild(btn);
+      });
+    }
+
+    function computeUsedColorsRanking() {
+      if (!boardData) return [];
+      const counts = new Uint32Array(PALETTE.length);
+      for (let i = 0; i < boardData.length; i++) {
+        const c = boardData[i];
+        if (c < counts.length) counts[c]++;
+      }
+      const arr = [];
+      for (let c = 0; c < counts.length; c++) {
+        if (counts[c] > 0) arr.push({ idx: c, count: counts[c] });
+      }
+      arr.sort((a, b) => b.count - a.count);
+      return arr.map(x => x.idx);
+    }
+
+    function renderPaletteSwatches() {
+      const wrap = $("paletteWrap");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      const q = searchQuery.trim().toLowerCase();
+
+      let list = [];
+      if (q) {
+        // 搜索时跨全色盘检索，不受当前分类限制
+        list = [...paletteEntries];
+      } else if (activeCategory === "recent") {
+        list = recentColors.map(i => paletteEntries[i]).filter(Boolean);
+      } else if (activeCategory === "used") {
+        const usedIds = computeUsedColorsRanking();
+        list = usedIds.map(i => paletteEntries[i]).filter(Boolean);
+      } else if (activeCategory === "all") {
+        list = [...paletteEntries].sort((a, b) => {
+          const ca = CATEGORIES.findIndex(c => c.id === a.cat);
+          const cb = CATEGORIES.findIndex(c => c.id === b.cat);
+          if (ca !== cb) return ca - cb;
+          if (a.cat === "gray") return b.l - a.l;
+          const hbA = Math.round(a.h / 24), hbB = Math.round(b.h / 24);
+          if (hbA !== hbB) return hbA - hbB;
+          return b.l - a.l;
+        });
+      } else {
+        list = paletteEntries
+          .filter(e => e.cat === activeCategory)
+          .sort((a, b) => a.cat === "gray" ? (b.l - a.l) : (Math.round(a.h / 20) - Math.round(b.h / 20) || b.l - a.l));
+      }
+
+      if (q) {
+        const numMatch = q.startsWith("#") && /^#\d+$/.test(q) ? parseInt(q.slice(1), 10) : (/^\d+$/.test(q) ? parseInt(q, 10) : null);
+        list = list.filter(e => {
+          if (numMatch !== null && e.idx === numMatch) return true;
+          return e.hex.toLowerCase().includes(q) || e.zh.toLowerCase().includes(q) || e.en.toLowerCase().includes(q) || (`#${e.idx}` === q);
+        });
+      }
+
+      const frag = document.createDocumentFragment();
+      list.forEach((e) => {
+        const div = document.createElement("div");
+        div.className = "swatch" + (e.idx === selectedColor ? " active" : "");
+        div.dataset.idx = e.idx;
+        div.style.background = e.hex;
+        div.title = `#${e.idx} ${e.zh} (${e.en}) · ${e.hex}`;
+        div.onclick = () => {
+          selectColor(e.idx, true);
+          if (navigator.vibrate) navigator.vibrate(5);
+        };
+        frag.appendChild(div);
+      });
+      wrap.appendChild(frag);
+    }
+
+    function renderCategoryTabs() {
+      const tabs = $("paletteTabs");
+      if (!tabs) return;
+      tabs.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        let count = "";
+        if (cat.id === "all") count = paletteEntries.length;
+        else if (cat.id === "recent" || cat.id === "used") count = "";
+        else count = paletteEntries.filter(e => e.cat === cat.id).length;
+        if (typeof count === "number" && count === 0) return;
+
+        const btn = document.createElement("button");
+        btn.className = "cat-tab" + (activeCategory === cat.id ? " active" : "");
+        btn.innerHTML = `<span class="cat-dot" style="background:${cat.dot};"></span><span>${cat.label}</span>${count !== "" ? `<span class="cat-count">${count}</span>` : ""}`;
+        btn.onclick = () => {
+          activeCategory = cat.id;
+          renderCategoryTabs();
+          renderPaletteSwatches();
+        };
+        tabs.appendChild(btn);
+      });
+    }
+
+    function classifyFallbackCategory(r, g, b) {
+      const [h, s, l] = rgbToHsl(r, g, b);
+      if (s < 11 || l > 97 || l < 6) return "gray";
+      if (h >= 12 && h <= 38 && s >= 22 && l >= 55 && l <= 92) return "skin";
+      if (h >= 16 && h <= 40 && l < 55 && s < 65) return "earth";
+      if (h < 14 || h >= 338) return "red";
+      if (h < 38) return "orange";
+      if (h < 68) return "yellow";
+      if (h < 162) return "green";
+      if (h < 196) return "teal";
+      if (h < 258) return "blue";
+      return "purple";
+    }
+
+    function buildPaletteUI() {
+      paletteEntries = PALETTE.map((hexRaw, idx) => {
+        const hex = String(hexRaw || "#FFFFFF").toUpperCase();
+        const [r, g, b] = hexToRgb(hex);
+        const [h, s, l] = rgbToHsl(r, g, b);
+        const known = CATALOG_BY_HEX.get(hex);
+        return {
+          idx,
+          hex,
+          rgb: [r, g, b],
+          lab: rgbToLab(r, g, b),
+          zh: known ? known.zh : `色号${idx}`,
+          en: known ? known.en : `Color ${idx}`,
+          cat: known ? known.cat : classifyFallbackCategory(r, g, b),
+          h, s, l
+        };
+      });
+
+      renderCategoryTabs();
+      renderRecentStrip();
+      renderPaletteSwatches();
+      updateSelectedColorMeta();
+      $("paletteMeta").textContent = `${W}×${H} · ${PALETTE.length}色 · ${COOLDOWN_SEC}秒冷却 · 右键吸色 · 按住 Shift 拖拽连画`;
+      if (!$("paletteWrap").classList.contains("expanded")) {
+        $("expandPaletteBtn").textContent = viewW <= 768 ? "色盘" : `展开网格 (${PALETTE.length})`;
+      }
+    }
+
+    function setPaletteExpanded(exp) {
+      const wrap = $("paletteWrap");
+      const dock = $("bottomDock");
+      dock.classList.remove("dock-minimized");
+      wrap.classList.toggle("expanded", exp);
+      dock.classList.toggle("sheet-open", exp);
+      $("expandPaletteBtn").textContent = exp ? (viewW <= 768 ? "收起" : "收起网格") : (viewW <= 768 ? "色盘" : `展开网格 (${PALETTE.length})`);
+    }
+
+    $("expandPaletteBtn").onclick = () => {
+      setPaletteExpanded(!$("paletteWrap").classList.contains("expanded"));
+    };
+
+    $("collapseDockBtn").onclick = () => {
+      const dock = $("bottomDock");
+      const min = dock.classList.toggle("dock-minimized");
+      if (min) dock.classList.remove("sheet-open");
+      $("collapseDockIco").innerHTML = min
+        ? '<polyline points="18 15 12 9 6 15"/>'
+        : '<polyline points="6 9 12 15 18 9"/>';
+    };
+
+    $("paintModeBtn").onclick = () => {
+      fastPaintMode = !fastPaintMode;
+      $("paintModeBtn").classList.toggle("active", fastPaintMode);
+      $("paintModeText").textContent = fastPaintMode ? (viewW <= 768 ? "⚡连画" : "⚡ 即点连画") : (viewW <= 768 ? "确认" : "确认模式");
+      viewport.classList.toggle("fast-paint", fastPaintMode);
+      updatePlaceButton();
+      showToast(fastPaintMode ? "已开启即点连画：点选即落笔，按住 Shift 可拖拽连涂" : "已切换为确认模式：先选格瞄准再点放置");
+    };
+
+    $("paletteSearch").oninput = (e) => {
+      searchQuery = e.target.value || "";
+      $("searchClearBtn").classList.toggle("show", searchQuery.length > 0);
+      if (searchQuery && !$("paletteWrap").classList.contains("expanded")) {
+        setPaletteExpanded(true);
+      }
+      renderPaletteSwatches();
+    };
+
+    $("searchClearBtn").onclick = () => {
+      searchQuery = "";
+      $("paletteSearch").value = "";
+      $("searchClearBtn").classList.remove("show");
+      renderPaletteSwatches();
+    };
+
+    $("smartColorInput").oninput = (e) => {
+      const idx = findNearestPaletteIndex(e.target.value);
+      selectColor(idx, true);
+      const entry = paletteEntries[idx];
+      showToast(`已匹配相近色：#${idx} ${entry ? entry.zh : ""} (${PALETTE[idx]})`, 1500);
+    };
+
+    let inspectedColorIdx = 0;
+    $("inspColor").onclick = () => {
+      selectColor(inspectedColorIdx, true);
+      const entry = paletteEntries[inspectedColorIdx];
+      showToast(`已吸取 #${inspectedColorIdx} ${entry ? entry.zh : ""}`);
+    };
+    $("inspCloseBtn").onclick = () => $("inspector").classList.remove("show");
+
+    function selectPixel(x, y, triggerFastPlace = false) {
+      if (x < 0 || x >= W || y < 0 || y >= H) return;
+      if (eyedropper) {
+        const c = boardData[y * W + x];
+        selectColor(c, true);
+        eyedropper = false;
+        viewport.classList.remove("eyedropper");
+        $("eyedropperBtn").classList.remove("active");
+        const entry = paletteEntries[c];
+        showToast(`已吸取 #${c} ${entry ? entry.zh : ""} (${PALETTE[c]})`);
+        return;
+      }
+      selected = { x, y };
+      $("selStatus").textContent = `坐标 (${x}, ${y})`;
+      updatePlaceButton();
+      requestRender();
+      if (navigator.vibrate && !triggerFastPlace) navigator.vibrate(6);
+
+      if (triggerFastPlace && !window.state?.selectingPosition && !window.ART_EXTRACTOR_STATE?.isCapturing) {
+        placeSelectedPixel();
+      }
+
+      clearTimeout(inspectTimer);
+      inspectedColorIdx = boardData ? boardData[y * W + x] : 0;
+      const curHex = PALETTE[inspectedColorIdx] || "#ffffff";
+      const curEntry = paletteEntries[inspectedColorIdx];
+      $("inspColor").style.background = curHex;
+      $("inspCoord").textContent = `(${x}, ${y}) · #${inspectedColorIdx} ${curEntry ? curEntry.zh : ""}`;
+      $("inspAuthor").textContent = "查询中...";
+      $("inspector").classList.add("show");
+
+      inspectTimer = setTimeout(async () => {
+        try {
+          const r = await fetch(`${API_BASE}/api/pixel?x=${x}&y=${y}`);
+          if (!r.ok) return;
+          const d = await r.json();
+          if (selected && selected.x === x && selected.y === y) {
+            if (d.author) {
+              const dt = d.time ? new Date(d.time).toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+              $("inspAuthor").textContent = `${d.author} ${dt}`;
+            } else {
+              $("inspAuthor").textContent = "未着色画布";
+            }
+          }
+        } catch {}
+      }, 160);
+    }
+
+    // ====== 小地图点击/拖拽瞬移相机 ======
+    let minimapDragging = false;
+    function jumpFromMinimapEvent(e) {
+      const rect = minimapCanvas.getBoundingClientRect();
+      const rx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const ry = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      camX = rx * W;
+      camY = ry * H;
+      clampCamera();
+      requestRender();
+    }
+    minimapCanvas.addEventListener("pointerdown", (e) => {
+      e.stopPropagation();
+      minimapDragging = true;
+      minimapCanvas.setPointerCapture(e.pointerId);
+      jumpFromMinimapEvent(e);
+    });
+    minimapCanvas.addEventListener("pointermove", (e) => {
+      if (!minimapDragging) return;
+      jumpFromMinimapEvent(e);
+    });
+    minimapCanvas.addEventListener("pointerup", () => { minimapDragging = false; });
+    minimapCanvas.addEventListener("pointercancel", () => { minimapDragging = false; });
+
+    $("minimapToggleBtn").onclick = () => {
+      minimapVisible = !minimapVisible;
+      syncMinimapVisibility();
+    };
+
+    // ====== 统一高精度 Pointer Events（桌面悬停准星 + 触屏防误触双指缩放 + Shift 连画） ======
+    const pointers = new Map();
+    let dragMoved = false, downPos = null, downTime = 0, gestureMaxPointers = 0;
+    let lastPinchDist = 0, lastPinchMid = null, shiftPainting = false;
+
+    viewport.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "mouse" && pointers.size === 0) {
+        const w = screenToWorld(e.clientX, e.clientY);
+        const inside = w.x >= 0 && w.x < W && w.y >= 0 && w.y < H;
+        const nextHover = inside ? w : null;
+        if ((hoverWorld?.x !== nextHover?.x) || (hoverWorld?.y !== nextHover?.y)) {
+          hoverWorld = nextHover;
+          $("hoverCoordTag").textContent = nextHover ? `光标 ${nextHover.x}, ${nextHover.y}` : "光标 --, --";
+          requestRender();
+        }
+      }
+    });
+
+    viewport.addEventListener("pointerleave", () => {
+      if (hoverWorld) {
+        hoverWorld = null;
+        $("hoverCoordTag").textContent = "光标 --, --";
+        requestRender();
+      }
+    });
+
+    viewport.addEventListener("pointerdown", (e) => {
+      // 移动端如果展开了全屏色盘抽屉，点画布空白时优雅收起抽屉不误触
+      if (viewW <= 768 && $("bottomDock").classList.contains("sheet-open")) {
+        setPaletteExpanded(false);
+      }
+
+      if (e.button === 2) {
+        const w = screenToWorld(e.clientX, e.clientY);
+        if (w.x >= 0 && w.x < W && w.y >= 0 && w.y < H && boardData) {
+          const c = boardData[w.y * W + w.x];
+          selectColor(c, true);
+          const entry = paletteEntries[c];
+          showToast(`吸取 #${c} ${entry ? entry.zh : ""}`);
+        }
+        return;
+      }
+      viewport.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      gestureMaxPointers = Math.max(gestureMaxPointers, pointers.size);
+
+      if (pointers.size === 1) {
+        dragMoved = false;
+        downPos = { x: e.clientX, y: e.clientY };
+        downTime = performance.now();
+        shiftPainting = !!e.shiftKey;
+        if (shiftPainting) {
+          const w = screenToWorld(e.clientX, e.clientY);
+          selectPixel(w.x, w.y, true);
+        } else {
+          viewport.classList.add("dragging");
+        }
+      } else if (pointers.size >= 2) {
+        dragMoved = true;
+        shiftPainting = false;
+        viewport.classList.remove("dragging");
+        const pts = [...pointers.values()];
+        lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        lastPinchMid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+      }
+    });
+
+    viewport.addEventListener("pointermove", (e) => {
+      const prev = pointers.get(e.pointerId);
+      if (!prev) return;
+
+      if (e.pointerType === "mouse") {
+        const hw = screenToWorld(e.clientX, e.clientY);
+        hoverWorld = (hw.x >= 0 && hw.x < W && hw.y >= 0 && hw.y < H) ? hw : null;
+        $("hoverCoordTag").textContent = hoverWorld ? `光标 ${hoverWorld.x}, ${hoverWorld.y}` : "光标 --, --";
+      }
+
+      if (pointers.size === 1 && gestureMaxPointers === 1) {
+        if (shiftPainting || (e.shiftKey && fastPaintMode)) {
+          const w = screenToWorld(e.clientX, e.clientY);
+          if (!selected || selected.x !== w.x || selected.y !== w.y) {
+            selectPixel(w.x, w.y, true);
+          }
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          return;
+        }
+        const dx = e.clientX - prev.x;
+        const dy = e.clientY - prev.y;
+        const moveThresh = e.pointerType === "touch" ? 7 : 4;
+        if (downPos && Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > moveThresh) dragMoved = true;
+        if (dragMoved) {
+          camX -= dx / zoom;
+          camY -= dy / zoom;
+          clampCamera();
+          requestRender();
+        }
+      } else if (pointers.size >= 2) {
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        const pts = [...pointers.values()];
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+        if (lastPinchDist > 0) {
+          const factor = dist / lastPinchDist;
+          const wxBefore = (mid.x - viewW / 2) / zoom + camX;
+          const wyBefore = (mid.y - viewH / 2) / zoom + camY;
+          zoom *= factor;
+          clampCamera();
+          camX = wxBefore - (mid.x - viewW / 2) / zoom - (mid.x - lastPinchMid.x) / zoom;
+          camY = wyBefore - (mid.y - viewH / 2) / zoom - (mid.y - lastPinchMid.y) / zoom;
+          clampCamera();
+          requestRender();
+        }
+        lastPinchDist = dist;
+        lastPinchMid = mid;
+        return;
+      }
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    });
+
+    function onPointerEnd(e) {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.delete(e.pointerId);
+      if (pointers.size === 0) {
+        viewport.classList.remove("dragging");
+        // 仅在单指/单键轻点（未发生双指缩放且未拖拽）时触发选格，彻底解决手机缩放误触落笔
+        if (!dragMoved && gestureMaxPointers === 1 && !shiftPainting && e.button !== 2) {
+          const w = screenToWorld(e.clientX, e.clientY);
+          selectPixel(w.x, w.y, fastPaintMode);
+        }
+        shiftPainting = false;
+        gestureMaxPointers = 0;
+      } else if (pointers.size === 1) {
+        dragMoved = true;
+      }
+    }
+    viewport.addEventListener("pointerup", onPointerEnd);
+    viewport.addEventListener("pointercancel", onPointerEnd);
+    viewport.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    viewport.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.22 : 1 / 1.22;
+      const wx = (e.clientX - viewW / 2) / zoom + camX;
+      const wy = (e.clientY - viewH / 2) / zoom + camY;
+      zoom *= factor;
+      clampCamera();
+      camX = wx - (e.clientX - viewW / 2) / zoom;
+      camY = wy - (e.clientY - viewH / 2) / zoom;
+      clampCamera();
+      requestRender();
+    }, { passive: false });
+
+    window.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable) return;
+      if (e.key === "Escape") { closeModals(); return; }
+      if (e.key === "?" || (e.key === "/" && e.shiftKey)) { $("helpModal").classList.toggle("show"); return; }
+      if (e.key === "e" || e.key === "E") $("eyedropperBtn").click();
+      if (e.key === "q" || e.key === "Q") $("paintModeBtn").click();
+      if (e.key === "g" || e.key === "G") $("gridToggleBtn").click();
+      if (e.key === "m" || e.key === "M") $("minimapToggleBtn").click();
+      if (e.key === "f" || e.key === "F") fitCanvasToScreen();
+      if (/^[0-9]$/.test(e.key)) {
+        const pos = e.key === "0" ? 9 : (parseInt(e.key, 10) - 1);
+        const valid = recentColors.filter(i => i >= 0 && i < PALETTE.length);
+        if (valid[pos] !== undefined) selectColor(valid[pos], false);
+      }
+      if ((e.key === "Enter" || e.key === " ") && selected) { e.preventDefault(); placeSelectedPixel(); }
+      if (selected && !document.getElementById("moveArtworkPanel")) {
+        if (e.key === "ArrowUp" || e.key === "w") selectPixel(selected.x, Math.max(0, selected.y - 1));
+        if (e.key === "ArrowDown" || e.key === "s") selectPixel(selected.x, Math.min(H - 1, selected.y + 1));
+        if (e.key === "ArrowLeft" || e.key === "a") selectPixel(Math.max(0, selected.x - 1), selected.y);
+        if (e.key === "ArrowRight" || e.key === "d") selectPixel(Math.min(W - 1, selected.x + 1), selected.y);
+      }
+    });
+
+    $("zoomInBtn").onclick = () => { zoom *= 1.5; clampCamera(); requestRender(); };
+    $("zoomOutBtn").onclick = () => { zoom /= 1.5; clampCamera(); requestRender(); };
+    $("fitViewBtn").onclick = () => { fitCanvasToScreen(); showToast("已适应全图视野"); };
+    $("gridToggleBtn").onclick = () => {
+      showGrid = !showGrid;
+      $("gridToggleBtn").classList.toggle("active", showGrid);
+      requestRender();
+      showToast(showGrid ? "像素网格已开启 (放大可见)" : "像素网格已关闭", 1400);
+    };
+    $("eyedropperBtn").onclick = () => {
+      eyedropper = !eyedropper;
+      viewport.classList.toggle("eyedropper", eyedropper);
+      $("eyedropperBtn").classList.toggle("active", eyedropper);
+      if (eyedropper) showToast("吸管模式：点击画布任意格子吸取色号");
+    };
+    $("exportBtn").onclick = () => {
+      const a = document.createElement("a");
+      a.download = `mini-place-${Date.now()}.png`;
+      a.href = boardCanvas.toDataURL("image/png");
+      a.click();
+      showToast("已导出 1000×1000 原尺寸 PNG");
+    };
+    $("wplace-autobot-btn").onclick = () => {
+      if (typeof window.launchAutoBotScript === "function") {
+        window.launchAutoBotScript("Script-manager.js");
+      } else {
+        showToast("正在加载内置 WPlace AutoBOT...");
+      }
+    };
+    $("helpBtn").onclick = () => $("helpModal").classList.add("show");
+    $("coordBtn").onclick = () => {
+      $("jumpX").max = W - 1; $("jumpY").max = H - 1;
+      $("jumpX").value = selected ? selected.x : Math.floor(camX);
+      $("jumpY").value = selected ? selected.y : Math.floor(camY);
+      $("jumpModal").classList.add("show");
+    };
+    $("jumpConfirm").onclick = () => {
+      const x = Math.max(0, Math.min(W - 1, parseInt($("jumpX").value, 10) || 0));
+      const y = Math.max(0, Math.min(H - 1, parseInt($("jumpY").value, 10) || 0));
+      camX = x + 0.5; camY = y + 0.5; zoom = Math.max(zoom, 14);
+      clampCamera(); selectPixel(x, y); closeModals();
+    };
+    $("nickBtn").onclick = () => { $("nickInput").value = nickname; $("nickModal").classList.add("show"); };
+    $("nickSave").onclick = () => {
+      const v = $("nickInput").value.trim().slice(0, 20);
+      if (v) {
+        nickname = v;
+        localStorage.setItem("mp_nick", v);
+        $("nickLabel").textContent = v;
+        showToast(`昵称已更新为 ${v}`);
+      }
+      closeModals();
+    };
+    $("shareBtn").onclick = async () => {
+      const x = selected ? selected.x : Math.floor(camX);
+      const y = selected ? selected.y : Math.floor(camY);
+      const url = `${location.origin}${location.pathname}#x=${x}&y=${y}&z=${Math.round(zoom)}`;
+      try { await navigator.clipboard.writeText(url); showToast(`已复制坐标 (${x}, ${y}) 分享链接`); }
+      catch { prompt("复制以下坐标链接：", url); }
+    };
+
+    $("overlayBtn").onclick = () => {
+      if (!overlay.img && selected) { $("ovX").value = selected.x; $("ovY").value = selected.y; }
+      $("overlayModal").classList.add("show");
+    };
+    $("overlayFile").onchange = (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => {
+        overlay.img = img;
+        overlay.x = parseInt($("ovX").value, 10) || 0;
+        overlay.y = parseInt($("ovY").value, 10) || 0;
+        $("overlayBtn").classList.add("active");
+        requestRender();
+        showToast(`参考图已加载 (${img.width}×${img.height})`);
+      };
+      img.src = URL.createObjectURL(f);
+    };
+    $("ovX").oninput = () => { overlay.x = parseInt($("ovX").value, 10) || 0; requestRender(); };
+    $("ovY").oninput = () => { overlay.y = parseInt($("ovY").value, 10) || 0; requestRender(); };
+    $("ovAlpha").oninput = () => {
+      $("ovAlphaVal").textContent = $("ovAlpha").value;
+      overlay.alpha = Number($("ovAlpha").value) / 100;
+      requestRender();
+    };
+    $("ovClear").onclick = () => {
+      overlay.img = null; $("overlayFile").value = "";
+      $("overlayBtn").classList.remove("active"); requestRender(); closeModals();
+    };
+
+    function updatePlaceButton() {
+      const btn = $("placeBtn");
+      const label = $("placeBtnLabel");
+      const fill = $("placeCdFill");
+      const totalCd = Math.max(200, COOLDOWN_SEC * 1000);
+      const remMs = nextAllowedAt - Date.now();
+
+      if (!ws || ws.readyState !== WebSocket.OPEN) {
+        btn.disabled = true;
+        fill.style.setProperty("--cd-pct", "0%");
+        label.textContent = "连接中...";
+      } else if (remMs > 0) {
+        btn.disabled = true;
+        const pct = Math.min(100, Math.max(0, ((totalCd - remMs) / totalCd) * 100));
+        fill.style.setProperty("--cd-pct", `${pct.toFixed(1)}%`);
+        label.textContent = `${(remMs / 1000).toFixed(1)}s`;
+      } else if (!selected) {
+        btn.disabled = true;
+        fill.style.setProperty("--cd-pct", "0%");
+        label.textContent = "先选像素";
+      } else {
+        btn.disabled = false;
+        fill.style.setProperty("--cd-pct", "100%");
+        label.textContent = "放置像素";
+      }
+    }
+    setInterval(updatePlaceButton, 80);
+
+    function placeSelectedPixel() {
+      if (!selected || Date.now() < nextAllowedAt || !ws || ws.readyState !== WebSocket.OPEN) return;
+      ws.send(JSON.stringify({
+        type: "place",
+        x: selected.x,
+        y: selected.y,
+        color: selectedColor,
+        nick: nickname
+      }));
+      pushRecentColor(selectedColor);
+      nextAllowedAt = Date.now() + COOLDOWN_SEC * 1000;
+      updatePlaceButton();
+      if (navigator.vibrate) navigator.vibrate(10);
+    }
+    $("placeBtn").onclick = placeSelectedPixel;
+
+    function connectWS() {
+      const url = `${WS_BASE}/ws?token=${encodeURIComponent(token)}&nick=${encodeURIComponent(nickname)}`;
+      ws = new WebSocket(url);
+      ws.binaryType = "arraybuffer";
+
+      ws.onopen = () => {
+        reconnectDelay = 1000;
+        $("connDot").classList.add("ok");
+        $("onlineText").textContent = "已连接";
+        updatePlaceButton();
+        clearInterval(pingTimer);
+        pingTimer = setInterval(() => {
+          if (ws && ws.readyState === WebSocket.OPEN) ws.send('{"type":"ping"}');
+        }, 25000);
+      };
+
+      ws.onmessage = (ev) => {
+        if (ev.data instanceof ArrayBuffer) {
+          if (ev.data.byteLength >= 5 && ev.data.byteLength % 5 === 0) {
+            const dv = new DataView(ev.data);
+            for (let off = 0; off < ev.data.byteLength; off += 5) {
+              setPixelLocal(dv.getUint16(off, false), dv.getUint16(off + 2, false), dv.getUint8(off + 4));
+            }
+          }
+          return;
+        }
+        try {
+          const msg = JSON.parse(ev.data);
+          if (msg.type === "online") $("onlineText").textContent = `${msg.count} 在线`;
+          else if (msg.type === "cooldown") {
+            nextAllowedAt = Date.now() + Math.ceil((msg.remaining || 0) * 1000);
+            updatePlaceButton();
+            if (msg.toast) showToast(msg.toast);
+          } else if (msg.type === "error") {
+            showToast(msg.message || "操作失败");
+          }
+        } catch {}
+      };
+
+      ws.onclose = () => {
+        $("connDot").classList.remove("ok");
+        $("onlineText").textContent = "重连中";
+        clearInterval(pingTimer);
+        updatePlaceButton();
+        setTimeout(connectWS, reconnectDelay);
+        reconnectDelay = Math.min(reconnectDelay * 1.5, 10000);
+      };
+    }
+
+    async function boot() {
+      resizeViewport();
+      requestAnimationFrame(renderLoop);
+      try {
+        $("loadingText").textContent = "同步 256 色画室配置...";
+        const cfg = await (await fetch(`${API_BASE}/api/config`)).json();
+        W = cfg.width; H = cfg.height; COOLDOWN_SEC = cfg.cooldown || 1; PALETTE = cfg.palette;
+        $("minimapBadge").textContent = `${W}×${H}`;
+        buildPaletteUI();
+
+        $("loadingText").textContent = `加载 ${W}×${H} 实时画布...`;
+        const buf = await (await fetch(`${API_BASE}/api/canvas`)).arrayBuffer();
+        boardData = new Uint8Array(buf);
+        buildBoardFromBytes(boardData);
+
+        const hash = new URLSearchParams(location.hash.slice(1));
+        if (hash.has("x") && hash.has("y")) {
+          camX = Number(hash.get("x")) + 0.5;
+          camY = Number(hash.get("y")) + 0.5;
+          zoom = Number(hash.get("z")) || 14;
+          clampCamera();
+        } else {
+          fitCanvasToScreen();
+        }
+        requestRender();
+        $("loading").style.display = "none";
+        connectWS();
+      } catch (err) {
+        $("loadingText").textContent = "连接画板服务失败，请刷新重试：" + err.message;
+      }
+    }
+    boot();
+  </script>
+  <script src="./autobot/autobot-loader.js?v=20261124"></script>
+</body>
+</html>

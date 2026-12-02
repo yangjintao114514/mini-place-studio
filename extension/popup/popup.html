@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WPlace AutoBOT · Mini-Place</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    body, button, select { font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif !important; }
+    .script-name { font-size: 13px !important; }
+    .script-description { font-size: 11px !important; line-height: 1.4 !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <img src="../icons/icon32.png" alt="AutoBOT" class="header-icon">
+        <h1>WPlace AutoBOT</h1>
+      </div>
+      <div class="status-indicator" id="statusIndicator">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">已就绪</span>
+      </div>
+    </header>
+    <main>
+      <div class="script-section">
+        <h3>可用功能模块</h3>
+        <div class="scripts-list" id="scriptsList"></div>
+      </div>
+    </main>
+    <footer>
+      <div class="footer-info">
+        <span>Mini-Place 专版 v2.1</span>
+      </div>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
